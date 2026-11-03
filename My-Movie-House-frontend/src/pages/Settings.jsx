@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 
 /* ── Popular Addon Presets ── */

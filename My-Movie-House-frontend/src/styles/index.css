@@ -19,8 +19,17 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
+}
+
+/* Force dark readable options for all HTML select dropdowns on Windows/Chrome */
+select,
+select option,
+select optgroup {
+  background-color: #0b1329 !important;
+  color: #ffffff !important;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }

@@ -673,36 +673,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Category Filter Pills */}
-            {siteCatalogs.length > 1 && (
-              <div className="flex items-center gap-2 py-3 overflow-x-auto shrink-0 border-b border-white/5 scrollbar-thin">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSiteCategoryTab('all')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                    selectedSiteCategoryTab === 'all'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'bg-white/5 text-white/70 hover:bg-white/10'
-                  }`}
-                >
-                  All Sections (Homepage View)
-                </button>
-                {siteCatalogs.map((cat) => (
-                  <button
-                    key={`tab-${cat.addonId}-${cat.id}`}
-                    type="button"
-                    onClick={() => setSelectedSiteCategoryTab(cat.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                      selectedSiteCategoryTab === cat.id
-                        ? 'bg-blue-600 text-white shadow-md'
-                        : 'bg-white/5 text-white/70 hover:bg-white/10'
-                    }`}
-                  >
-                    {cat.name} ({cat.type})
-                  </button>
-                ))}
-              </div>
-            )}
+            {/* Category Filter Pills removed per user request to improve performance and remove clutter */}
 
             {isSpecialExplorer ? (
               <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
@@ -785,22 +756,23 @@ export default function Home() {
                             setExplorerCountry(e.target.value);
                             setExplorerPage(1);
                           }}
-                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-slate-900 border border-white/15 cursor-pointer"
+                          style={{ backgroundColor: '#0b1329', color: '#ffffff' }}
+                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-[#0b1329] border border-white/20 cursor-pointer"
                         >
-                          <option value="all">All Countries</option>
-                          <option value="france">France 🇫🇷</option>
-                          <option value="italy">Italy 🇮🇹</option>
-                          <option value="usa">USA 🇺🇸</option>
-                          <option value="uk">United Kingdom 🇬🇧</option>
-                          <option value="germany">Germany 🇩🇪</option>
-                          <option value="spain">Spain 🇪🇸</option>
-                          <option value="japan">Japan 🇯🇵</option>
-                          <option value="australia">Australia 🇦🇺</option>
-                          <option value="brazil">Brazil 🇧🇷</option>
-                          <option value="canada">Canada 🇨🇦</option>
-                          <option value="denmark">Denmark 🇩🇰</option>
-                          <option value="greece">Greece 🇬🇷</option>
-                          <option value="india">India 🇮🇳</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="all">All Countries</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="france">France 🇫🇷</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="italy">Italy 🇮🇹</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="usa">USA 🇺🇸</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="uk">United Kingdom 🇬🇧</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="germany">Germany 🇩🇪</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="spain">Spain 🇪🇸</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="japan">Japan 🇯🇵</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="australia">Australia 🇦🇺</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="brazil">Brazil 🇧🇷</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="canada">Canada 🇨🇦</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="denmark">Denmark 🇩🇰</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="greece">Greece 🇬🇷</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="india">India 🇮🇳</option>
                         </select>
                       </div>
 
@@ -813,17 +785,18 @@ export default function Home() {
                             setExplorerClassic(e.target.value);
                             setExplorerPage(1);
                           }}
-                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-slate-900 border border-white/15 cursor-pointer"
+                          style={{ backgroundColor: '#0b1329', color: '#ffffff' }}
+                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-[#0b1329] border border-white/20 cursor-pointer"
                         >
-                          <option value="all">All Eras</option>
-                          <option value="1960s">1960s Classic</option>
-                          <option value="1970s">1970s Golden Era</option>
-                          <option value="1980s">1980s Vintage</option>
-                          <option value="1990s">1990s Retro</option>
-                          <option value="2000s">2000s</option>
-                          <option value="2010s">2010s</option>
-                          <option value="2020s">2020s Recent</option>
-                          <option value="exploitation">Exploitation</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="all">All Eras</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="1960s">1960s Classic</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="1970s">1970s Golden Era</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="1980s">1980s Vintage</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="1990s">1990s Retro</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="2000s">2000s</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="2010s">2010s</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="2020s">2020s Recent</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="exploitation">Exploitation</option>
                         </select>
                       </div>
 
@@ -836,15 +809,16 @@ export default function Home() {
                             setExplorerCategory(e.target.value);
                             setExplorerPage(1);
                           }}
-                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-slate-900 border border-white/15 cursor-pointer"
+                          style={{ backgroundColor: '#0b1329', color: '#ffffff' }}
+                          className="spatial-input rounded-xl px-2.5 py-1 text-xs text-white bg-[#0b1329] border border-white/20 cursor-pointer"
                         >
-                          <option value="all">All Categories</option>
-                          <option value="action">Action</option>
-                          <option value="comedy">Comedy</option>
-                          <option value="horror">Horror</option>
-                          <option value="mystery">Mystery</option>
-                          <option value="sci-fi">Sci-Fi</option>
-                          <option value="thriller">Thriller</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="all">All Categories</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="action">Action</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="comedy">Comedy</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="horror">Horror</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="mystery">Mystery</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="sci-fi">Sci-Fi</option>
+                          <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="thriller">Thriller</option>
                         </select>
                       </div>
 
@@ -906,11 +880,12 @@ export default function Home() {
                               setAzLetter(e.target.value);
                               setExplorerPage(1);
                             }}
-                            className="spatial-input rounded-xl px-2 py-1 text-xs text-white bg-slate-900 border border-white/15 cursor-pointer"
+                            style={{ backgroundColor: '#0b1329', color: '#ffffff' }}
+                            className="spatial-input rounded-xl px-2 py-1 text-xs text-white bg-[#0b1329] border border-white/20 cursor-pointer"
                           >
-                            <option value="all">All Letters</option>
+                            <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} value="all">All Letters</option>
                             {'abcdefghijklmnopqrstuvwxyz'.split('').map((l) => (
-                              <option key={l} value={l}>{l.toUpperCase()}</option>
+                              <option style={{ backgroundColor: '#0b1329', color: '#ffffff' }} key={l} value={l}>{l.toUpperCase()}</option>
                             ))}
                           </select>
                         </div>
@@ -1027,6 +1002,17 @@ export default function Home() {
             )}
           </div>
         </div>
+      )}
+
+      {/* 🌟 1-Click Direct In-App Video Player for See More / Explorer Items 🌟 */}
+      {activePlayingItem && (
+        <VideoPlayer
+          type={activePlayingItem.type || 'movie'}
+          id={activePlayingItem.id}
+          title={activePlayingItem.title || activePlayingItem.name || 'Video Player'}
+          poster={activePlayingItem.poster}
+          onClose={() => setActivePlayingItem(null)}
+        />
       )}
     </div>
   );
