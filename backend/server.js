@@ -458,12 +458,34 @@ const streamProxyHandler = async (req, res) => {
     customHeaders['Origin'] = customHeaders['Origin'] || 'https://movielinkbd.com';
   }
 
+  // --- Emby support: forward Emby auth headers; accept api_key + propagate as X-Emby-Token ---
+  // Emby streams require X-Emby-Token (or api_key). Preserve any X-Emby-* / Authorization passed in headers=...
+  const isEmby = /emby/i.test(targetUrl) || Object.keys(customHeaders).some((k) => /x-emby|emby/i.test(k));
+  try {
+    const tUrl = new URL(targetUrl);
+    const apiKeyParam = tUrl.searchParams.get('api_key') || tUrl.searchParams.get('apikey') || tUrl.searchParams.get('X-Emby-Token') || tUrl.searchParams.get('X-Emby-Token'.toLowerCase());
+    if (apiKeyParam) {
+      customHeaders['X-Emby-Token'] = customHeaders['X-Emby-Token'] || apiKeyParam;
+    }
+  } catch {}
+  if (customHeaders['X-Emby-Token'] && !customHeaders['X-Emby-Authorization']) {
+    customHeaders['X-Emby-Authorization'] = customHeaders['X-Emby-Authorization'] || ('MediaBrowser Token="' + customHeaders['X-Emby-Token'] + '"');
+  }
+  // case-insensitive copy of Emby/Auth headers (some clients send lowercase)
+  for (const [k, v] of Object.entries({ ...customHeaders })) {
+    if (/^x-emby/i.test(k)) customHeaders[k] = v;
+  }
+
   const reqHeaders = {
     ...customHeaders,
     'User-Agent': customHeaders['User-Agent'] || req.headers['user-agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
   };
   if (req.headers.range) {
     reqHeaders['range'] = req.headers.range;
+  }
+  // forward any incoming Emby headers from the browser too
+  for (const [k, v] of Object.entries(req.headers)) {
+    if (/^x-emby/i.test(k) && v && !(k.toLowerCase() in reqHeaders)) reqHeaders[k] = v;
   }
 
   const abortController = new AbortController();

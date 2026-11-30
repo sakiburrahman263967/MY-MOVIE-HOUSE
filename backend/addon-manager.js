@@ -22,6 +22,7 @@ import {
   getProviderSubtitles,
 } from './providers/index.js';
 import { getBdixFtpStreams } from './providers/bdix-ftp.js';
+import { getCustomFtpStreams } from './custom-ftp-servers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONFIG_FILE = join(__dirname, 'config.json');
@@ -100,7 +101,7 @@ function decodeHtmlEntities(html) {
     .replace(/&ntilde;/g, 'ñ');
 }
 
-const fetchWithTimeout = async (url, options = {}, timeoutMs = 4500) => {
+const fetchWithTimeout = async (url, options = {}, timeoutMs = 5000) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -568,7 +569,7 @@ export class AddonManager {
     }
 
     try {
-      const response = await fetchWithTimeout(addon.url, { headers: { accept: 'application/json' } }, 2000); // ~2s short timeout; stale-on-error below
+      const response = await fetchWithTimeout(addon.url, { headers: { accept: 'application/json' } }, 5000); // 5s timeout; stale-on-error below
       if (!response.ok) throw new Error(`Addon manifest returned HTTP ${response.status}`);
       const manifest = await response.json();
       if (!manifest || typeof manifest !== 'object' || !Array.isArray(manifest.resources)) {
@@ -710,21 +711,31 @@ export class AddonManager {
 
     // 3. Remote Addon catalog
     const addon = this.addons.find((item) => item.id === addonId && item.enabled);
-    if (!addon) throw new Error('Addon not found or disabled');
-    const manifest = await this.getManifest(addon);
+    if (!addon) return cached?.data || [];   // don't fail whole request
+    let manifest;
+    try { manifest = await this.getManifest(addon); } catch { return cached?.data || []; }
+    if (!manifest) return cached?.data || [];
     const parameters = Object.entries(extra)
       .filter(([, value]) => value !== undefined && value !== null && value !== '')
       .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
     const suffix = parameters.length ? `/${parameters.join('/')}` : '';
     const url = `${manifest.baseUrl}/catalog/${encodeURIComponent(type)}/${encodeURIComponent(catalogId)}${suffix}.json`;
     
-    const response = await fetchWithTimeout(url, { headers: { accept: 'application/json' } }, 5000);
-    if (!response.ok) throw new Error(`Catalog request returned HTTP ${response.status}`);
-    const data = await response.json();
-    const metas = data.metas || [];
+    try {
+      const response = await fetchWithTimeout(url, { headers: { accept: 'application/json' } }, 5000);
+      if (!response.ok) throw new Error(`Catalog request returned HTTP ${response.status}`);
+      const data = await response.json();
+      const metas = data.metas || [];
 
-    this.catalogCache.set(cacheKey, { data: metas, time: now });
-    return metas;
+      this.catalogCache.set(cacheKey, { data: metas, time: now });
+      return metas;
+    } catch (err) {
+      // Task 1.2: timeout/AbortError -> empty for THIS addon, don't fail whole request; serve stale if available
+      if (err?.name === 'AbortError' || err?.name === 'TimeoutError' || /aborted/i.test(err?.message || '')) {
+        return cached?.data || [];
+      }
+      return cached?.data || [];
+    }
   }
 
   _resolveUrlFromId(id, prefix) {
@@ -2024,6 +2035,23 @@ export class AddonManager {
       }
     })();
 
+    // Custom FTP/File servers (directory listings .mp4/.mkv/.avi) - user custom sources, prioritized
+    const customFtpPromise = (async () => {
+      const startTime = Date.now();
+      try {
+        const streams = await getCustomFtpStreams();
+        const latency = Date.now() - startTime;
+        const parsed = (streams || [])
+          .map((s) => ({ ...parseStreamDetails(s, s.addonName || 'Custom FTP Servers', latency), addonId: 'custom-ftp', addonName: s.addonName || 'Custom FTP Servers' }))
+          .filter(Boolean);
+        allAccumulatedStreams.push(...parsed);
+        onChunk({ addonId: 'custom-ftp', addonName: 'Custom FTP Servers', status: 'ok', latency, count: parsed.length, streams: parsed });
+      } catch (err) {
+        const latency = Date.now() - startTime;
+        onChunk({ addonId: 'custom-ftp', addonName: 'Custom FTP Servers', status: 'failed', latency, count: 0, streams: [] });
+      }
+    })();
+
     // BDIX Direct FTP Servers provider (IBCCL 103.203.93.2/.4, Ghuri 103.96.104.6, CTGMovies, DhakaFlix)
     const bdixPromise = (async () => {
       const startTime = Date.now();
@@ -2046,7 +2074,7 @@ export class AddonManager {
       }
     })();
 
-    await Promise.allSettled([...addonPromises, cloudstreamPromise, providerPromise, bdixPromise]);
+    await Promise.allSettled([...addonPromises, cloudstreamPromise, providerPromise, bdixPromise, customFtpPromise]);
 
     const deduplicated = deduplicateStreams(allAccumulatedStreams);
     deduplicated.sort((a, b) => scoreStream(b) - scoreStream(a));

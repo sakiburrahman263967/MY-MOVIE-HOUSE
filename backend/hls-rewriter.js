@@ -13,6 +13,10 @@ export function rewriteHlsManifest(manifestText, baseUrl, customHeaders = {}) {
     ? `&headers=${encodeURIComponent(JSON.stringify(customHeaders))}`
     : '';
 
+  // Emby auth propagation for rewritten segments/variants
+  const baseApiKey = (() => { try { const u = new URL(baseUrl); return u.searchParams.get('api_key') || u.searchParams.get('apikey') || u.searchParams.get('X-Emby-Token') || u.searchParams.get('X-Emby-Token'.toLowerCase()); } catch { return null; } })();
+  const embyToken = customHeaders['X-Emby-Token'] || customHeaders['x-emby-token'] || baseApiKey || null;
+
   const toProxiedUrl = (uri) => {
     if (!uri) return uri;
     const cleanUri = uri.trim();
@@ -24,6 +28,12 @@ export function rewriteHlsManifest(manifestText, baseUrl, customHeaders = {}) {
       resolved = new URL(cleanUri, baseUrl).toString();
     } catch {
       return cleanUri;
+    }
+    // propagate Emby api_key to relative segments/variants when missing
+    if ((baseApiKey || embyToken) && !/[?&]api_key=/i.test(resolved) && !/[?&]X-Emby-Token=/i.test(resolved)) {
+      const sep = resolved.includes('?') ? '&' : '?';
+      // keep X-Emby-Token header too; api_key query is what Emby HLS expects on segments
+      resolved = resolved + sep + 'api_key=' + encodeURIComponent(baseApiKey || embyToken);
     }
     return `/api/proxy/stream?url=${encodeURIComponent(resolved)}${headersParam}`;
   };

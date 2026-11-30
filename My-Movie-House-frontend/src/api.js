@@ -18,7 +18,8 @@ const request = async (path, options = {}) => {
     memoryCache.delete(fullUrl);
   }
 
-  const response = await fetch(fullUrl, {
+  try {
+    const response = await fetch(fullUrl, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...options.headers }
   });
@@ -29,7 +30,19 @@ const request = async (path, options = {}) => {
     memoryCache.set(fullUrl, { data, ts: Date.now() });
   }
 
-  return data;
+    return data;
+  } catch (err) {
+    // Task 1.3: if request aborted/timed out, show cached data instead of crashing UI with 'The operation was aborted'
+    if (shouldCache && memoryCache.has(fullUrl)) {
+      const cached = memoryCache.get(fullUrl);
+      if (cached) return cached.data;            // stale-while-revalidate fallback
+    }
+    if (err?.name === 'AbortError' || err?.name === 'TimeoutError' || /aborted/i.test(err?.message || '')) {
+      if (shouldCache && memoryCache.has(fullUrl)) return memoryCache.get(fullUrl)?.data;
+      return null;                               // safe empty; callers handle null
+    }
+    throw err;
+  }
 };
 
 const queryString = (values) => {

@@ -148,6 +148,10 @@ export default function Detail() {
             const combined = Array.from(map.values());
             // Sort by playable priority so MovieBox / Direct streams are always visible first
             combined.sort((a, b) => {
+              // Priority: Custom FTP > Direct Links > Embeds
+              const aFtp = isCustomFtpSource(a) ? 1 : 0;
+              const bFtp = isCustomFtpSource(b) ? 1 : 0;
+              if (aFtp !== bFtp) return bFtp - aFtp;
               const aEmbed = (a.url && isEmbedUrl(a.url)) ? 1 : 0;
               const bEmbed = (b.url && isEmbedUrl(b.url)) ? 1 : 0;
               if (aEmbed !== bEmbed) return aEmbed - bEmbed;
@@ -185,6 +189,10 @@ export default function Detail() {
             }
             const combined = Array.from(map.values());
             combined.sort((a, b) => {
+              // Priority: Custom FTP > Direct Links > Embeds
+              const aFtp = isCustomFtpSource(a) ? 1 : 0;
+              const bFtp = isCustomFtpSource(b) ? 1 : 0;
+              if (aFtp !== bFtp) return bFtp - aFtp;
               const aEmbed = (a.url && isEmbedUrl(a.url)) ? 1 : 0;
               const bEmbed = (b.url && isEmbedUrl(b.url)) ? 1 : 0;
               if (aEmbed !== bEmbed) return aEmbed - bEmbed;
@@ -230,6 +238,7 @@ export default function Detail() {
     };
   }, [type, id, activeEpisode, meta?.type]);
 
+  const isCustomFtpSource = (s) => Boolean(s?.addonId === 'custom-ftp' || String(s?.addonId || '').startsWith('custom-ftp') || /custom[-_ ]?ftp/i.test(s?.addonName || '') || /custom[-_ ]?ftp/i.test(s?.serverName || '') || /\[CustomFTP\]/i.test(s?.name || ''));
   useEffect(() => setSaved(library.has(id)), [id]);
 
   useEffect(() => {

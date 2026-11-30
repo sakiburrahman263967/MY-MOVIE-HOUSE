@@ -450,6 +450,35 @@ export default function VideoPlayer({
     fetchStandaloneStreams();
   }, [hasProvidedStreams, fetchStandaloneStreams]);
 
+  // Task 4: detect sources that need server transcode (/api/transcode/stream)
+  const needsTranscode = (srcUrl = '') => {
+    const u = String(srcUrl || '').toLowerCase();
+    if (!u) return false;
+    if (u.includes('/api/transcode/stream') || u.includes('/api/transcode/hls') || u.includes('/transcode/hls')) return false;
+    if (u.includes('.mkv') || u.includes('mkv')) return true;
+    if (/hevc|h265|h.265|x265|hev1|hvc1/.test(u)) return true;
+    if (/ac3|eac3|e-ac3|ac-3|dts|dca|ddp|atmos/.test(u)) return true;
+    if (u.includes('.m2ts') || u.includes('.m2t')) return true;
+    return false;
+  };
+
+  // Task 4: route through /api/transcode/stream (web-safe H.264 + AAC); spinner while converting
+  const requestTranscodeStream = useCallback((srcUrl, track = 0) => {
+    if (!srcUrl) return null;
+    const lower = String(srcUrl).toLowerCase();
+    if (lower.includes('/api/transcode/stream')) return srcUrl; // already transcoding
+    const base = (srcUrl.startsWith('/api/') ? `${API_BASE}${srcUrl}` : srcUrl);
+    const transcodeUrl = `${API_BASE}/api/transcode/stream?url=${encodeURIComponent(base)}&audioTrack=${Number.isFinite(track) ? track : 0}`;
+    setIsTranscoding(true);
+    setIsBuffering(true);
+    setError('');
+    setPlaybackMode('transcoded');
+    setMkvCodecWarning(false);
+    setDirectUrl(transcodeUrl);
+    showOsd('⚡ Converting Audio/Video for browser...');
+    return transcodeUrl;
+  }, [showOsd]);
+
   const rawUrl = directUrl || stream?.url;
   const effectiveUrl = (rawUrl && rawUrl.startsWith('/api/')) ? `${API_BASE}${rawUrl}` : rawUrl;
   const isEmbed = (!directUrl && isEmbedUrl(stream?.url)) || usePlayDrivePlayer;
@@ -645,35 +674,6 @@ export default function VideoPlayer({
       handleVideoError(err.message);
       return null;
     }
-  }, [showOsd]);
-
-  // Task 4: detect sources that need server transcode (/api/transcode/stream)
-  const needsTranscode = (srcUrl = '') => {
-    const u = String(srcUrl || '').toLowerCase();
-    if (!u) return false;
-    if (u.includes('/api/transcode/stream') || u.includes('/api/transcode/hls') || u.includes('/transcode/hls')) return false;
-    if (u.includes('.mkv') || u.includes('mkv')) return true;
-    if (/hevc|h265|h.265|x265|hev1|hvc1/.test(u)) return true;
-    if (/ac3|eac3|e-ac3|ac-3|dts|dca|ddp|atmos/.test(u)) return true;
-    if (u.includes('.m2ts') || u.includes('.m2t')) return true;
-    return false;
-  };
-
-  // Task 4: route through /api/transcode/stream (web-safe H.264 + AAC); spinner while converting
-  const requestTranscodeStream = useCallback((srcUrl, track = 0) => {
-    if (!srcUrl) return null;
-    const lower = String(srcUrl).toLowerCase();
-    if (lower.includes('/api/transcode/stream')) return srcUrl; // already transcoding
-    const base = (srcUrl.startsWith('/api/') ? `${API_BASE}${srcUrl}` : srcUrl);
-    const transcodeUrl = `${API_BASE}/api/transcode/stream?url=${encodeURIComponent(base)}&audioTrack=${Number.isFinite(track) ? track : 0}`;
-    setIsTranscoding(true);
-    setIsBuffering(true);
-    setError('');
-    setPlaybackMode('transcoded');
-    setMkvCodecWarning(false);
-    setDirectUrl(transcodeUrl);
-    showOsd('⚡ Converting Audio/Video for browser...');
-    return transcodeUrl;
   }, [showOsd]);
 
   const handleVideoError = useCallback((specificReason = '') => {

@@ -1,6 +1,9 @@
 # My-Movie-House 🎬🥽✨
 
-A premium, high-performance Movie & TV Series Streaming Web Application featuring an **Apple VisionOS Spatial UI**, an **Auto-Sliding Hero Carousel** with trending movies & series, full English interface, and seamless integration with Stremio-compatible streaming addons.
+**My-Movie-House** has **two parts**:
+
+1. **Web Application** — React 18 + Vite + Node.js/Express (`My-Movie-House-frontend` + `backend`), Apple VisionOS / **Liquid Glass** styling, Stremio-addon streaming. 
+2. **Native Android App** — **Kotlin + Jetpack Compose + MVVM** (`android-native`), **Apple Vision Pro "Liquid Glass Neumorphism"**, **AndroidX Media3 (ExoPlayer)**, **Retrofit**. (Not Capacitor, not React Native.)
 
 > **Designed & Developed by Sakibur Rahman**
 
@@ -8,54 +11,92 @@ A premium, high-performance Movie & TV Series Streaming Web Application featurin
 
 ## 🌟 Key Features
 
-- **🥽 Apple VisionOS Spatial UI**:
-  - Immersive 3D architectural room environment backdrop (slatted wood ceiling with recessed spotlights, acoustic wall panels, perspective warm wood floor, ambient reflection glow).
-  - Floating frosted spatial window shell with squircle curves, specular rim lighting, and a VisionOS grab handle bar.
-  - Floating top status pill with live digital clock, spatial status indicators, and creator signature.
-  - Dark-tinted frosted glass cards (`.spatial-card`), royal blue buttons (`#2563eb`), and crisp white typography.
-- **🎞️ Hero Section Auto-Slider**:
-  - Seamless auto-rotating carousel featuring top trending movies and series.
-  - Compact, stylish title design tailored for optimal visual hierarchy.
-  - Pause-on-hover capability for comfortable reading and clicking.
-  - Full manual navigation with previous (`‹`) & next (`›`) controls and direct slide indicator dots.
-  - Badges for trending rank, content type, release year, IMDb rating, and curation credits.
-- **🌐 100% English Interface**: All UI copy, navigation, error dialogues, and backend messages in clean international English.
-- **⚡ 1-Click Batch Launchers**:
-  - Launch both Backend and Frontend in a single click with `Start-My-Movie-House.bat` or `movie-site\start.bat`.
-- **🎥 Adaptive Video Player**: High-definition video player powered by HLS.js with progress auto-save and continue-watching support.
-- **🔌 Stremio Addon Compatibility**: Extensible backend supporting community and official Stremio catalog and stream manifests.
-- **📱 Fully Responsive**: Fluid experience across mobile, tablet, and desktop screens.
+- **🥽 Apple VisionOS Spatial UI + 💎 Liquid Glass Neumorphism**:
+  - Immersive deep gradient backdrop; floating frosted spatial window; squircle curves; grab handle; clean spatial look. 
+  - Glass cards (`bg-white/5`, `backdrop-blur-xl`, `border-white/10`, inset highlight + soft shadow, `rounded-3xl`); **pill buttons** `rounded-full`; glowing hover. 
+  - **Native Android app:** **Liquid Glass Neumorphism** (`GlassCard`, blurred backgrounds, translucent borders, pill buttons). 
+- **🎞️ Hero Section Auto-Slider** (web): auto-rotating trending movies/series; manual prev/next; slide dots; badges. 
+- **🌐 100% English Interface**. 
+- **⚡ 1-Click Batch Launchers (Windows)**: `START_SERVER.bat`. 
+- **🎥 Adaptive Video Player**: Web HLS.js; **Android Media3 ExoPlayer**; ffmpeg transcoding route on backend; FTP/Emby/custom sources. 
+- **🔌 Stremio Addon Compatibility**: community + official Stremio catalogs/streams; custom FTP/file servers. 
+- **📱 Fully Responsive** web + **native Android 13+**.
 
 ---
 
-## 🚀 1-Click Start (Windows)
+## 🚀 1-Click Start (Windows) — Web
 
-Simply double-click:
+Double-click:
 ```bat
-Start-My-Movie-House.bat
+START_SERVER.bat
 ```
-*(or run `start.bat` located inside the `movie-site` folder)*
+(or `cd F:\sakib\movie-site && START_SERVER.bat`)
 
-This automatically starts both the backend API and frontend dev server and launches your browser at `http://localhost:5173`.
+`START_SERVER.bat` kills ports **3001**, **5173**, **43003**, then starts **`bdix-stremio-addons`**, **`backend`**, **`My-Movie-House-frontend`** with `cmd /k`. 
 
----
+- Backend API: `http://localhost:3001`
+- Frontend: `http://localhost:5173`
+- BDIX addon: `http://127.0.0.1:43003`
 
-## 🛠️ Manual Start Guide
+### Manual Start (Web)
 
-### 1. Backend Server (Port 3001)
+**Backend (port 3001)**
 ```bash
 cd backend
 npm install
 npm start
 ```
 
-### 2. Frontend Application (Port 5173)
+**Frontend (port 5173)**
 ```bash
 cd My-Movie-House-frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173`. (API base `VITE_API_URL` / `VITE_API_BASE_URL`.)
+
+---
+
+## 📱 How to build the Android APK
+
+Native Kotlin app in **`android-native`**. Builds in the cloud with **GitHub Actions** (no Android Studio required).
+
+**Workflow:** [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)
+
+- **Triggers:** `push` to `main` + `workflow_dispatch`. 
+- **CI:** checkout; **JDK 17**; **Android SDK** (`android-actions/setup-android@v3`); `cd android-native && chmod +x gradlew && ./gradlew assembleDebug`. 
+- **Artifact:** `app-debug.apk` (`android-native/app/build/outputs/apk/debug/app-debug.apk`). 
+
+**Steps**
+1. Push `android-native` + `.github/workflows/build-apk.yml` to `main`. 
+2. Open your repo **Actions** tab (e.g. `https://github.com/sakiburrahman263967/MY-MOVIE-HOUSE/actions`). 
+3. Choose **Build Android APK** (or **Run workflow**). 
+4. When `./gradlew assembleDebug` finishes, **download artifact `app-debug`** (`app-debug.apk`). 
+
+**Backend URL on device:** `android-native/.../data/remote/StremioApi.kt` `BASE_URL` defaults `http://192.168.0.100:3001/` (your PC LAN IP; change to your real backend). `android:usesCleartextTraffic="true"`. Android 13+ (`minSdk 26`, `targetSdk 34`). 
+
+**Local (optional, if you have Android Studio / JDK17 + Android SDK):**
+```bash
+cd android-native
+chmod +x gradlew
+./gradlew assembleDebug
+```
+
+---
+
+## 🏗️ Tech Stack
+
+**Web**
+- **Frontend:** React 18, Vite 5, React Router, Tailwind CSS 3.4, hls.js; **Liquid Glass Neumorphism**. 
+- **Backend:** Node.js, Express, `ffmpeg-static`/`ffprobe-static`, node-fetch, cheerio, Supabase; **ffmpeg/ffprobe transcode**. 
+- **Stremio addons** + `bdix-stremio-addons`. 
+
+**Native Android (`android-native`)**
+- **Kotlin**, **Jetpack Compose**, **MVVM** (`ViewModel` + `StateFlow`), **Navigation-Compose**. 
+- **AndroidX Media3 (ExoPlayer)** (`media3-exoplayer`, `media3-ui`) for video/audio. 
+- **Retrofit** (+ `converter-gson`, **OkHttp** logging, **Gson**), **Coil** images. 
+- **Gradle Kotlin DSL**; **Android 13+** (`minSdk 26`, `compileSdk 34`, `targetSdk 34`, JDK 17). 
+- **GitHub Actions** APK build. 
 
 ---
 
@@ -63,22 +104,49 @@ Open `http://localhost:5173` in your browser.
 
 ```
 movie-site/
+├── START_SERVER.bat                 # 1-Click launcher (web): kills 3001/5173/43003; starts bdix + backend + frontend
+├── .github/workflows/
+│   └── build-apk.yml                # GitHub Actions: build native Android APK (assembleDebug -> app-debug.apk)
 ├── backend/
-│   ├── addon-manager.js    # Stremio addon resolver & manifest manager
-│   ├── server.js           # Express API server (port 3001)
-│   └── package.json        # Backend dependencies
-├── My-Movie-House-frontend/
+│   ├── server.js                    # Express API (port 3001): /api/home, /api/catalogs, /api/streams, /api/proxy/stream, /api/transcode/*, ...
+│   ├── addon-manager.js             # Stremio addon resolver + caches + custom sources
+│   ├── custom-ftp-servers.js        # custom FTP/file directory listings
+│   ├── cloudstream-manager.js       # CloudStream (untouched)
+│   ├── hls-rewriter.js              # HLS rewrite + Emby propagation
+│   └── package.json
+├── My-Movie-House-frontend/         # React + Vite web app
 │   ├── src/
-│   │   ├── components/     # Navbar, Footer, MovieCard, ContentRow, StreamModal, VideoPlayer
-│   │   ├── pages/          # Home, Detail, Search, Settings
-│   │   ├── styles/         # Spatial UI system & animations (index.css)
-│   │   ├── api.js          # Backend API & localStorage progress manager
-│   │   ├── App.jsx         # VisionOS Spatial Window shell & layout
-│   │   └── main.jsx        # Entry point
+│   │   ├── components/              # Navbar, Footer, MovieCard, ContentRow, StreamModal, VideoPlayer, ...
+│   │   ├── pages/                   # Home, Detail, Search, Settings, LiveTv
+│   │   ├── styles/                  # Liquid Glass / Spatial UI (index.css)
+│   │   ├── api.js                   # API + memoryCache + localStorage SWR
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   ├── index.html
 │   ├── tailwind.config.js
 │   └── vite.config.js
-├── start.bat               # 1-Click launcher
+├── bdix-stremio-addons/             # BDIX Stremio addon (port 43003)
+├── android-native/                  # ★ Native Kotlin Android app (NOT Capacitor/React)
+│   ├── app/
+│   │   ├── build.gradle.kts         # Compose + Retrofit + Media3; minSdk26/targetSdk34
+│   │   ├── proguard-rules.pro
+│   │   └── src/main/
+│   │       ├── AndroidManifest.xml  # INTERNET + usesCleartextTraffic
+│   │       ├── java/com/sakib/mymoviehouse/
+│   │       │   ├── MainActivity.kt           # NavHost (home -> player); LiquidGlassTheme
+│   │       │   ├── ui/                        # HomeScreen, VideoPlayerScreen
+│   │       │   │   └── theme/                 # Theme.kt, Color.kt, Type.kt, GlassCard.kt
+│   │       │   ├── viewmodel/                 # HomeViewModel (StateFlow)
+│   │       │   ├── data/
+│   │       │   │   ├── remote/                # StremioApi (Retrofit)
+│   │       │   │   ├── repository/            # HomeRepository
+│   │       │   │   └── model/                 # Stremio DTOs
+│   │       │   └── player/                    # (ExoPlayer usage; Media3)
+│   │       └── res/                           # strings, themes, network_security_config, drawable
+│   ├── gradle/wrapper/                        # gradlew, gradlew.bat, gradle-wrapper.*
+│   ├── settings.gradle.kts
+│   ├── build.gradle.kts
+│   └── gradle.properties
 └── README.md
 ```
 
@@ -88,4 +156,5 @@ movie-site/
 
 - **Creator & Developer**: Sakibur Rahman
 - **Project**: My-Movie-House
-- **UI Theme**: Apple VisionOS Spatial Computing
+- **Web UI Theme**: Apple VisionOS Spatial Computing + **Liquid Glass Neumorphism**
+- **Android UI Theme**: Apple Vision Pro **Liquid Glass Neumorphism** (Jetpack Compose)

@@ -67,7 +67,11 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
   };
   const isChecked = (s) => s?.status === 'ok' || s?.health === 'ok' || s?.checked === true || (typeof s?.latency === 'number' && s.latency > 0 && !s?.error);
   const isLive = (s) => Boolean(s?.isLive) || s?.type === 'live' || s?.type === 'tv';
+  const isCustomFtp = (s) => Boolean(s?.addonId === 'custom-ftp' || String(s?.addonId || '').startsWith('custom-ftp') || /custom[-_ ]?ftp/i.test(s?.addonName || '') || /custom[-_ ]?ftp/i.test(s?.serverName || '') || /\[CustomFTP\]/i.test(s?.name || ''));
   const sortSources = (list) => [...(list || [])].sort((a, b) => {
+    // Priority: Custom FTP > Direct Links > Embeds
+    const af = isCustomFtp(a) ? 1 : 0; const bf = isCustomFtp(b) ? 1 : 0;
+    if (af !== bf) return bf - af;
     const ae = isEmbed(a) ? 1 : 0; const be = isEmbed(b) ? 1 : 0;
     if (ae !== be) return ae - be;                 // Embed last
     const ad = isDirect(a) ? 1 : 0; const bd = isDirect(b) ? 1 : 0;
