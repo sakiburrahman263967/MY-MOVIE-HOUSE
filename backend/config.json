@@ -85,7 +85,7 @@
     "tmdb-builtin:series:tmdb_kdrama_series",
     "tmdb-builtin:series:tmdb_anime_series"
   ],
-  "updatedAt": "2026-11-03T14:41:38.028Z",
+  "updatedAt": "2026-11-30T08:08:30.945Z",
   "cloudstreamRepos": [
     {
       "id": "cs-repo-cxxx",
@@ -132,6 +132,24 @@
           "enabled": true
         },
         {
+          "id": "Aflamk1",
+          "name": "Aflamk1",
+          "internalName": "Aflamk1",
+          "description": "Aflamk1 - Arabic subtitled adult videos",
+          "language": "ar",
+          "tvTypes": [
+            "NSFW"
+          ],
+          "iconUrl": "https://www.google.com/s2/favicons?domain=www.aflamk1.net&sz=%size%",
+          "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Aflamk1.cs3",
+          "version": 1,
+          "authors": [
+            "Phisher98"
+          ],
+          "fileSize": 14147,
+          "enabled": true
+        },
+        {
           "id": "AllPornStream",
           "name": "AllPornStream",
           "internalName": "AllPornStream",
@@ -142,11 +160,11 @@
           ],
           "iconUrl": "https://img.apstream.org/logo_aps.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/AllPornStream.cs3",
-          "version": 6,
+          "version": 7,
           "authors": [
             "Phisher98"
           ],
-          "fileSize": 20905,
+          "fileSize": 21391,
           "enabled": true
         },
         {
@@ -294,6 +312,24 @@
           "enabled": true
         },
         {
+          "id": "Cine18",
+          "name": "Cine18",
+          "internalName": "Cine18",
+          "description": "Cine18 18+ Hot Webseries and Movies",
+          "language": "hi",
+          "tvTypes": [
+            "NSFW"
+          ],
+          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://cinewebby.com&size=64",
+          "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Cine18.cs3",
+          "version": 1,
+          "authors": [
+            "Phisher98"
+          ],
+          "fileSize": 27220,
+          "enabled": true
+        },
+        {
           "id": "CornHubProvider",
           "name": "CornHubProvider",
           "internalName": "CornHubProvider",
@@ -396,7 +432,7 @@
           "tvTypes": [
             "NSFW"
           ],
-          "iconUrl": "https://raw.githubusercontent.com/phisher98/TVVVV/main/eporner.ico",
+          "iconUrl": "https://raw.githubusercontent.com/phisher98/Utils/main/eporner.ico",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Eporner.cs3",
           "version": 14,
           "authors": [
@@ -527,12 +563,12 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=hanime.tv&sz=%size%",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Hanime.cs3",
-          "version": 7,
+          "version": 9,
           "authors": [
             "ArjixWasTaken",
             "Jace"
           ],
-          "fileSize": 27234,
+          "fileSize": 31218,
           "enabled": true
         },
         {
@@ -670,13 +706,13 @@
           "tvTypes": [
             "NSFW"
           ],
-          "iconUrl": "https://www.google.com/s2/favicons?domain=www.incestflix.com&sz=%size%",
+          "iconUrl": "https://www.google.com/s2/favicons?domain=incestflix.com.co&sz=%size%",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/IncestFlix.cs3",
-          "version": 1,
+          "version": 2,
           "authors": [
             "Cascade"
           ],
-          "fileSize": 25932,
+          "fileSize": 15034,
           "enabled": true
         },
         {
@@ -726,11 +762,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=jav.guru&sz=%size%",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/JavGuru.cs3",
-          "version": 6,
+          "version": 8,
           "authors": [
             "Jace"
           ],
-          "fileSize": 20183,
+          "fileSize": 22457,
           "enabled": true
         },
         {
@@ -889,11 +925,11 @@
           ],
           "iconUrl": "https://missav.ws/missav/logo-square.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/MissAV.cs3",
-          "version": 9,
+          "version": 11,
           "authors": [
             "luck731"
           ],
-          "fileSize": 13503,
+          "fileSize": 17633,
           "enabled": true
         },
         {
@@ -1123,11 +1159,11 @@
           ],
           "iconUrl": "https://pornmz.com/wp-content/uploads/2021/03/PornMZ.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Pornmz.cs3",
-          "version": 2,
+          "version": 3,
           "authors": [
             "megix"
           ],
-          "fileSize": 13347,
+          "fileSize": 14082,
           "enabled": true
         },
         {
@@ -1141,11 +1177,11 @@
           ],
           "iconUrl": "https://pornobae.com/images/logo-new.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Pornobae.cs3",
-          "version": 2,
+          "version": 3,
           "authors": [
             "HindiProvider"
           ],
-          "fileSize": 11679,
+          "fileSize": 12278,
           "enabled": true
         },
         {
@@ -1213,11 +1249,11 @@
           ],
           "iconUrl": "https://logos-world.net/wp-content/uploads/2023/01/SpankBang-Logo.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/spankbang.cs3",
-          "version": 12,
+          "version": 14,
           "authors": [
             "Phisher98"
           ],
-          "fileSize": 23716,
+          "fileSize": 23973,
           "enabled": true
         },
         {
@@ -1249,11 +1285,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=sxyprn.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/SxyPrn.cs3",
-          "version": 7,
+          "version": 8,
           "authors": [
             "Coxju, megix"
           ],
-          "fileSize": 16224,
+          "fileSize": 16814,
           "enabled": true
         },
         {
@@ -1307,7 +1343,7 @@
           "authors": [
             "Phisher98"
           ],
-          "fileSize": 22963,
+          "fileSize": 22960,
           "enabled": true
         },
         {
@@ -1394,11 +1430,11 @@
           ],
           "iconUrl": "https://findbestporno.com/public/uploads/image/2021/8/WhoresHub.jpg",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/Whoreshub.cs3",
-          "version": 2,
+          "version": 3,
           "authors": [
             "megix"
           ],
-          "fileSize": 11987,
+          "fileSize": 13071,
           "enabled": true
         },
         {
@@ -1520,11 +1556,11 @@
           ],
           "iconUrl": "https://xprimehub.pics/wp-content/uploads/2026/04/cropped-icon-192x192.png",
           "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/XPrimeHub.cs3",
-          "version": 6,
+          "version": 7,
           "authors": [
             "Phisher98"
           ],
-          "fileSize": 42260,
+          "fileSize": 43411,
           "enabled": true
         },
         {
@@ -1660,11 +1696,11 @@
           ],
           "iconUrl": "https://anikototv.to/AnikotoTheme/assets/images/favicon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/AniKoto.cs3",
-          "version": 11,
+          "version": 12,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 66292,
+          "fileSize": 66384,
           "enabled": true
         },
         {
@@ -1680,11 +1716,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://animesuge.cz&size=64",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/AnimeSuge.cs3",
-          "version": 11,
+          "version": 12,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 61531,
+          "fileSize": 61602,
           "enabled": true
         },
         {
@@ -1701,18 +1737,18 @@
           ],
           "iconUrl": "https://play-lh.googleusercontent.com/G9s84Cm1TDnKDX2P8nipS_s60cuCnYtjBRRLespF8nivjXmbV9tF1fY37clZhXMLaA",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/BilibiliProvider.cs3",
-          "version": 37,
+          "version": 38,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 104306,
+          "fileSize": 104466,
           "enabled": true
         },
         {
           "id": "CastleTvProvider",
           "name": "CastleTvProvider",
           "internalName": "CastleTvProvider",
-          "description": "Castle TV Movies and Series Provider",
+          "description": "Castle TV Movies and Series Provider (Play in VLC or MPV for multi-audio support)",
           "language": "ta",
           "tvTypes": [
             "Movie",
@@ -1720,11 +1756,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/CastleTvProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CastleTvProvider.cs3",
-          "version": 41,
+          "version": 48,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 87957,
+          "fileSize": 88396,
           "enabled": true
         },
         {
@@ -1739,11 +1775,11 @@
           ],
           "iconUrl": "https://cinedoze.tv/wp-content/uploads/2024/05/CineDoze.Com-Logo.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CineDozeProvider.cs3",
-          "version": 1,
+          "version": 2,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 109642,
+          "fileSize": 109753,
           "enabled": true
         },
         {
@@ -1758,11 +1794,11 @@
           ],
           "iconUrl": "https://modapk.world/wp-content/uploads/2025/11/Et-90x90.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CineTvProvider.cs3",
-          "version": 36,
+          "version": 37,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 59963,
+          "fileSize": 60105,
           "enabled": true
         },
         {
@@ -1777,11 +1813,29 @@
           ],
           "iconUrl": "https://cinevood.garden/cinevood-logo.webp",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CineVoodProvider.cs3",
-          "version": 8,
+          "version": 9,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 120374,
+          "fileSize": 120482,
+          "enabled": true
+        },
+        {
+          "id": "ClownIPTVProvider",
+          "name": "ClownIPTVProvider",
+          "internalName": "ClownIPTVProvider",
+          "description": "Clown IPTV - 28k+ live TV channels from around the world (HLS)",
+          "language": "en",
+          "tvTypes": [
+            "Live"
+          ],
+          "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/ClownIPTVProvider/icon.png",
+          "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/ClownIPTVProvider.cs3",
+          "version": 2,
+          "authors": [
+            "NivinCNC"
+          ],
+          "fileSize": 42754,
           "enabled": true
         },
         {
@@ -1796,11 +1850,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/CNC%20Verse/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CNC Verse.cs3",
-          "version": 115,
+          "version": 116,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 92652,
+          "fileSize": 92749,
           "enabled": true
         },
         {
@@ -1815,11 +1869,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/CNC%20Verse%20Mobile/logo.jpeg",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CNC Verse Mobile.cs3",
-          "version": 13,
+          "version": 14,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 98226,
+          "fileSize": 98282,
           "enabled": true
         },
         {
@@ -1833,11 +1887,11 @@
           ],
           "iconUrl": "https://cricfy.pro/wp-content/uploads/2024/11/cropped-cricfytv-2.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CricifyProvider.cs3",
-          "version": 76,
+          "version": 78,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 117712,
+          "fileSize": 117801,
           "enabled": true
         },
         {
@@ -1851,11 +1905,11 @@
           ],
           "iconUrl": "https://thedaddy.pk/assets/logos/favicon-32x32.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/DaddyLiveProvider.cs3",
-          "version": 2,
+          "version": 8,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 72423,
+          "fileSize": 73704,
           "enabled": true
         },
         {
@@ -1869,11 +1923,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=desi-serials.to&sz=%size%",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/DesiSerialsProvider.cs3",
-          "version": 34,
+          "version": 35,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 59363,
+          "fileSize": 59458,
           "enabled": true
         },
         {
@@ -1888,11 +1942,29 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/DoFlixProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/DoFlixProvider.cs3",
-          "version": 38,
+          "version": 39,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 98897,
+          "fileSize": 98984,
+          "enabled": true
+        },
+        {
+          "id": "EasyPlayProvider",
+          "name": "EasyPlayProvider",
+          "internalName": "EasyPlayProvider",
+          "description": "EasyPlay IPTV Live TV channels (auto-leased Xtream playlist, no login)",
+          "language": "en",
+          "tvTypes": [
+            "Live"
+          ],
+          "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/EasyPlayProvider/icon.png",
+          "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/EasyPlayProvider.cs3",
+          "version": 12,
+          "authors": [
+            "NivinCNC"
+          ],
+          "fileSize": 74459,
           "enabled": true
         },
         {
@@ -1906,11 +1978,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/heads/master/Logos/EinthusanProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/EinthusanProvider.cs3",
-          "version": 38,
+          "version": 39,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 40093,
+          "fileSize": 40185,
           "enabled": true
         },
         {
@@ -1924,11 +1996,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=goldenaudiobook.com/&sz=%size%",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/GoldenAudiobook.cs3",
-          "version": 35,
+          "version": 36,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 38034,
+          "fileSize": 38105,
           "enabled": true
         },
         {
@@ -1943,11 +2015,11 @@
           ],
           "iconUrl": "https://images.dwncdn.net/images/t_app-icon-l/p/b0c9663c-0d61-4941-b12f-91c58c06189f/1137087733/hdo-box-logo",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/HDOProvider.cs3",
-          "version": 36,
+          "version": 37,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 48260,
+          "fileSize": 48351,
           "enabled": true
         },
         {
@@ -1964,11 +2036,29 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=rezka.ag&sz=%size%",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/HDrezkaProvider.cs3",
-          "version": 38,
+          "version": 39,
           "authors": [
             "Hexated, NivinCNC"
           ],
-          "fileSize": 66953,
+          "fileSize": 67029,
+          "enabled": true
+        },
+        {
+          "id": "JioTVPlusProvider",
+          "name": "JioTVPlusProvider",
+          "internalName": "JioTVPlusProvider",
+          "description": "Jio TV+ premium live channels (Sun bouquet, sports & more)",
+          "language": "ta",
+          "tvTypes": [
+            "Live"
+          ],
+          "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/JioTVPlusProvider/logo.png",
+          "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/JioTVPlusProvider.cs3",
+          "version": 2,
+          "authors": [
+            "NivinCNC"
+          ],
+          "fileSize": 60612,
           "enabled": true
         },
         {
@@ -1982,11 +2072,11 @@
           ],
           "iconUrl": "https://librivox.org/wp-content/themes/librivox/images/librivox-logo.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/LibriVoxAudiobook.cs3",
-          "version": 35,
+          "version": 36,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 36138,
+          "fileSize": 36251,
           "enabled": true
         },
         {
@@ -2000,11 +2090,11 @@
           ],
           "iconUrl": "https://www.livxow.site/logo.jpg",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/LivXowProvider.cs3",
-          "version": 25,
+          "version": 27,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 127811,
+          "fileSize": 127885,
           "enabled": true
         },
         {
@@ -2018,11 +2108,11 @@
           ],
           "iconUrl": "https://play-lh.googleusercontent.com/V4t4JeQV2Cu9u72hKuqOW5c0IfwcZuuVS1d9PF2uJsW3rlIq-aOMTrT5bABVGaAFTcM=w480-h960-rw",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/M3UPlaylistPlayerProvider.cs3",
-          "version": 20,
+          "version": 22,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 65790,
+          "fileSize": 65759,
           "enabled": true
         },
         {
@@ -2039,11 +2129,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/MLSBD-Logo.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MLSBDProvider.cs3",
-          "version": 36,
+          "version": 37,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 118715,
+          "fileSize": 118796,
           "enabled": false
         },
         {
@@ -2058,11 +2148,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/MovieBoxProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MovieBoxProvider.cs3",
-          "version": 53,
+          "version": 55,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 94649,
+          "fileSize": 94906,
           "enabled": true
         },
         {
@@ -2077,11 +2167,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/MovieBoxProviderIN/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MovieBoxProviderIN.cs3",
-          "version": 55,
+          "version": 57,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 92240,
+          "fileSize": 92436,
           "enabled": true
         },
         {
@@ -2098,12 +2188,31 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/movielinkbd.webp",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MovieLinkBDProvider.cs3",
-          "version": 26,
+          "version": 29,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 57989,
+          "fileSize": 64686,
           "enabled": false
+        },
+        {
+          "id": "MoviePlusProvider",
+          "name": "MoviePlusProvider",
+          "internalName": "MoviePlusProvider",
+          "description": "Movie! Plus — Spanish/Latino movies & series (TMDB metadata, Yandex.Disk sources, no login)",
+          "language": "mx",
+          "tvTypes": [
+            "Movie",
+            "TvSeries"
+          ],
+          "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/MoviePlusProvider/icon.png",
+          "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MoviePlusProvider.cs3",
+          "version": 6,
+          "authors": [
+            "NivinCNC"
+          ],
+          "fileSize": 88733,
+          "enabled": true
         },
         {
           "id": "MoviezwapProvider",
@@ -2116,11 +2225,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/heads/master/Logos/MoviezwapProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/MoviezwapProvider.cs3",
-          "version": 33,
+          "version": 34,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 40156,
+          "fileSize": 40232,
           "enabled": true
         },
         {
@@ -2134,11 +2243,11 @@
           ],
           "iconUrl": "https://ntv.st/assets/img/icons/favicon-96x96.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/NTVProvider.cs3",
-          "version": 5,
+          "version": 6,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 80791,
+          "fileSize": 80920,
           "enabled": true
         },
         {
@@ -2153,11 +2262,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/PikashowProvider/logo.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PikashowProvider.cs3",
-          "version": 33,
+          "version": 34,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 82072,
+          "fileSize": 82155,
           "enabled": true
         },
         {
@@ -2171,11 +2280,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/PlayFyTvProvider/playfy-tv-4.webp",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PlayFyProvider.cs3",
-          "version": 19,
+          "version": 21,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 107930,
+          "fileSize": 107980,
           "enabled": true
         },
         {
@@ -2189,11 +2298,11 @@
           ],
           "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/PlayZTVProvider/logo.jpg",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PlayZTVProvider.cs3",
-          "version": 47,
+          "version": 49,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 118827,
+          "fileSize": 118993,
           "enabled": true
         },
         {
@@ -2207,11 +2316,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=ppv.st&sz=128",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/PPVProvider.cs3",
-          "version": 3,
+          "version": 4,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 61529,
+          "fileSize": 61578,
           "enabled": true
         },
         {
@@ -2225,11 +2334,11 @@
           ],
           "iconUrl": "https://cdn.mytuner.mobi/static/ctr/icons/App_192x192/in.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/RadioIndiaProvider.cs3",
-          "version": 34,
+          "version": 35,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 36277,
+          "fileSize": 36367,
           "enabled": true
         },
         {
@@ -2247,11 +2356,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/Rtally/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/Rtally.cs3",
-          "version": 53,
+          "version": 54,
           "authors": [
             "Redowan, NivinCNC"
           ],
-          "fileSize": 111273,
+          "fileSize": 111339,
           "enabled": true
         },
         {
@@ -2265,11 +2374,30 @@
           ],
           "iconUrl": "https://sktechtv.org/wp-content/uploads/2026/05/sktechtv.webp",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/SKTechProvider.cs3",
-          "version": 63,
+          "version": 65,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 125890,
+          "fileSize": 125972,
+          "enabled": true
+        },
+        {
+          "id": "SonyLIVProvider",
+          "name": "SonyLIVProvider",
+          "internalName": "SonyLIVProvider",
+          "description": "SonyLIV movies & shows via jio",
+          "language": "en",
+          "tvTypes": [
+            "Movie",
+            "TvSeries"
+          ],
+          "iconUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/master/Logos/SonyLIVProvider/logo.png",
+          "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/SonyLIVProvider.cs3",
+          "version": 2,
+          "authors": [
+            "NivinCNC"
+          ],
+          "fileSize": 55704,
           "enabled": true
         },
         {
@@ -2283,11 +2411,11 @@
           ],
           "iconUrl": "https://sportzxlive.com/wp-content/uploads/2026/04/cropped-logo-1-2048x1611-1-1024x806.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/SportzxProvider.cs3",
-          "version": 31,
+          "version": 33,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 123765,
+          "fileSize": 123794,
           "enabled": true
         },
         {
@@ -2303,11 +2431,11 @@
           ],
           "iconUrl": "https://play-lh.googleusercontent.com/7geBQBtW_yN70BU81Oi2SoZvYsj5VoYrI4FmUNdqWQlchtExJb7XE_1BQysGzgJ6mBU",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/StreamFlixProvider.cs3",
-          "version": 35,
+          "version": 36,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 65038,
+          "fileSize": 65097,
           "enabled": true
         },
         {
@@ -2322,11 +2450,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/CNC%20Verse/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/SubscriptionManager.cs3",
-          "version": 17,
+          "version": 18,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 38746,
+          "fileSize": 38834,
           "enabled": true
         },
         {
@@ -2340,11 +2468,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/TamilDhoolProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/TamilDhoolProvider.cs3",
-          "version": 41,
+          "version": 42,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 53266,
+          "fileSize": 53393,
           "enabled": true
         },
         {
@@ -2358,11 +2486,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=tamilian.io&sz=%size%",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/Tamilian.cs3",
-          "version": 33,
+          "version": 34,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 38224,
+          "fileSize": 38316,
           "enabled": true
         },
         {
@@ -2376,11 +2504,11 @@
           ],
           "iconUrl": "https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/raw/refs/heads/master/Logos/TamilUltraProvider/icon.png",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/TamilUltraProvider.cs3",
-          "version": 41,
+          "version": 42,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 35387,
+          "fileSize": 35499,
           "enabled": true
         },
         {
@@ -2397,12 +2525,12 @@
           ],
           "iconUrl": "https://github.com/SaurabhKaperwan/CSX/raw/refs/heads/master/VegaMovies/icon.jpg",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/VegaMoviesProvider.cs3",
-          "version": 1,
+          "version": 2,
           "authors": [
             "megix",
             "NivinCNC"
           ],
-          "fileSize": 62923,
+          "fileSize": 62972,
           "enabled": true
         },
         {
@@ -2417,11 +2545,11 @@
           ],
           "iconUrl": "https://editorialge.com/wp-content/uploads/2023/07/Watch32..jpg",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/Watch32.cs3",
-          "version": 36,
+          "version": 37,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 48158,
+          "fileSize": 48276,
           "enabled": true
         },
         {
@@ -2437,11 +2565,11 @@
           ],
           "iconUrl": "https://play-lh.googleusercontent.com/zVq_wAus2snoO-ggyI6IomlsCzfybAozQOGYpBrv71r1--rOYOYWsr_N7DWwVp9t7ro=s248-rw",
           "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/XonProvider.cs3",
-          "version": 36,
+          "version": 37,
           "authors": [
             "NivinCNC"
           ],
-          "fileSize": 63288,
+          "fileSize": 63369,
           "enabled": true
         }
       ]
@@ -2519,11 +2647,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://adult-tv-channels.com&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/AdultTvChannels.cs3",
-          "version": 4,
+          "version": 6,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 11315,
+          "fileSize": 12430,
           "enabled": true
         },
         {
@@ -2573,11 +2701,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://allpornstream.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Allpornstream.cs3",
-          "version": 5,
+          "version": 7,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 20664,
+          "fileSize": 22471,
           "enabled": true
         },
         {
@@ -2591,11 +2719,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.aznude.com/&size=48",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/AZNude.cs3",
-          "version": 7,
+          "version": 9,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 25868,
+          "fileSize": 26887,
           "enabled": true
         },
         {
@@ -2627,11 +2755,11 @@
           ],
           "iconUrl": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://beeg.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Beeg.cs3",
-          "version": 6,
+          "version": 7,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 32717,
+          "fileSize": 32720,
           "enabled": true
         },
         {
@@ -2645,11 +2773,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?sz=64&domain=brazzpw.xyz",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/BrazzPW.cs3",
-          "version": 1,
+          "version": 2,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 13658,
+          "fileSize": 13701,
           "enabled": true
         },
         {
@@ -2663,11 +2791,11 @@
           ],
           "iconUrl": "https://camwh.com/contents/ugmtofwqltgh/theme/logo.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/CamWh.cs3",
-          "version": 7,
+          "version": 8,
           "authors": [
             "kerimmkirac"
           ],
-          "fileSize": 11724,
+          "fileSize": 12230,
           "enabled": true
         },
         {
@@ -2681,12 +2809,12 @@
           ],
           "iconUrl": "https://web.static.mmcdn.com/favicons/apple-touch-icon-120x120.png?hash=b494063e083a",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Chatrubate.cs3",
-          "version": 6,
+          "version": 7,
           "authors": [
             "kraptor",
             "luck731"
           ],
-          "fileSize": 15321,
+          "fileSize": 15398,
           "enabled": true
         },
         {
@@ -2718,11 +2846,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://coomer.st&size=32",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Coomer.cs3",
-          "version": 13,
+          "version": 14,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 46880,
+          "fileSize": 46804,
           "enabled": true
         },
         {
@@ -2736,11 +2864,11 @@
           ],
           "iconUrl": "https://cosxplay.com/storage/2020/08/cropped-favicon-cosxplay-32x32.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/CosXPlay.cs3",
-          "version": 1,
+          "version": 2,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 14861,
+          "fileSize": 15066,
           "enabled": true
         },
         {
@@ -2754,12 +2882,12 @@
           ],
           "iconUrl": "http://www.google.com/s2/favicons?domain=cumlouder.com",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Cumlouder.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "ByAyzen",
             "Kraptor"
           ],
-          "fileSize": 13376,
+          "fileSize": 13933,
           "enabled": true
         },
         {
@@ -2773,11 +2901,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://dirtyship.com&size=48",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/DirtyShip.cs3",
-          "version": 11,
+          "version": 12,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 26968,
+          "fileSize": 27048,
           "enabled": true
         },
         {
@@ -2881,11 +3009,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.eporner.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/EPorner.cs3",
-          "version": 5,
+          "version": 7,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 16697,
+          "fileSize": 16737,
           "enabled": true
         },
         {
@@ -3044,11 +3172,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=www.freepornvideos.xxx&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/FreePornVideos.cs3",
-          "version": 5,
+          "version": 6,
           "authors": [
             "kerimmkirac"
           ],
-          "fileSize": 15234,
+          "fileSize": 15271,
           "enabled": true
         },
         {
@@ -3080,11 +3208,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=fullporner.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/FullPorner.cs3",
-          "version": 7,
+          "version": 8,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 19954,
+          "fileSize": 21994,
           "enabled": true
         },
         {
@@ -3098,11 +3226,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://fyptt.to/wp-content/uploads/2020/04/fypttlogo-white.png&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Fyptt.cs3",
-          "version": 3,
+          "version": 4,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 13994,
+          "fileSize": 13834,
           "enabled": true
         },
         {
@@ -3134,11 +3262,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://hanime.tv/home&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/HanimeTV.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 32732,
+          "fileSize": 32818,
           "enabled": true
         },
         {
@@ -3170,11 +3298,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.defendonlineprivacy.com&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/HentaiCity.cs3",
-          "version": 7,
+          "version": 9,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 13678,
+          "fileSize": 14230,
           "enabled": true
         },
         {
@@ -3206,11 +3334,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.porntape.net&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Horny69.cs3",
-          "version": 3,
+          "version": 4,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 12287,
+          "fileSize": 12367,
           "enabled": true
         },
         {
@@ -3243,11 +3371,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://hqporner.com/&size=32",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/HQPorner.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 16637,
+          "fileSize": 16836,
           "enabled": true
         },
         {
@@ -3261,11 +3389,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=influencerchicks.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/İnfluencerChicks.cs3",
-          "version": 7,
+          "version": 8,
           "authors": [
             "kerimmkirac"
           ],
-          "fileSize": 12749,
+          "fileSize": 12837,
           "enabled": true
         },
         {
@@ -3279,12 +3407,12 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=jav.guru&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/JavGuru.cs3",
-          "version": 21,
+          "version": 23,
           "authors": [
             "kraptor",
             "ByAyzen"
           ],
-          "fileSize": 106664,
+          "fileSize": 109550,
           "enabled": true
         },
         {
@@ -3298,11 +3426,11 @@
           ],
           "iconUrl": "https://javseen.tv/favicon-96x96.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Javseen.cs3",
-          "version": 10,
+          "version": 11,
           "authors": [
             "byayzen"
           ],
-          "fileSize": 97062,
+          "fileSize": 98651,
           "enabled": true
         },
         {
@@ -3388,11 +3516,29 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=koreaye.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Koreaye.cs3",
-          "version": 9,
+          "version": 11,
           "authors": [
             "kerimmkirac"
           ],
-          "fileSize": 13399,
+          "fileSize": 13506,
+          "enabled": true
+        },
+        {
+          "id": "LatestPornVideo",
+          "name": "LatestPornVideo",
+          "internalName": "LatestPornVideo",
+          "description": "LatestPornVideo - latest porn videos, JAV, webcam and full porn movies.",
+          "language": "en",
+          "tvTypes": [
+            "NSFW"
+          ],
+          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://latestpornvideo.com&size=128",
+          "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/LatestPornVideo.cs3",
+          "version": 2,
+          "authors": [
+            "kraptor"
+          ],
+          "fileSize": 92889,
           "enabled": true
         },
         {
@@ -3406,12 +3552,12 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://livecamrips.to&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/LiveCamRips.cs3",
-          "version": 17,
+          "version": 19,
           "authors": [
             "kraptor",
             "kerimmkirac"
           ],
-          "fileSize": 27514,
+          "fileSize": 34952,
           "enabled": true
         },
         {
@@ -3443,13 +3589,13 @@
           ],
           "iconUrl": "https://mangoporn.net/wp-content/uploads/2024/07/mangoporn.net_.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Mangoporn.cs3",
-          "version": 35,
+          "version": 36,
           "authors": [
             "kraptor",
             "ByAyzen",
             "HindiProvider"
           ],
-          "fileSize": 116238,
+          "fileSize": 117934,
           "enabled": true
         },
         {
@@ -3499,11 +3645,11 @@
           ],
           "iconUrl": "https://missav.ws/missav/logo-square.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/MissAV.cs3",
-          "version": 7,
+          "version": 9,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 15967,
+          "fileSize": 16516,
           "enabled": true
         },
         {
@@ -3535,11 +3681,11 @@
           ],
           "iconUrl": "https://noodlemagazine.com/static/extend/dark/apple-icon-120x120.png",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/NoodleMagazine.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 15010,
+          "fileSize": 15362,
           "enabled": true
         },
         {
@@ -3571,11 +3717,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?sz=128&domain=www.onscreens.me",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/OnScreens.cs3",
-          "version": 3,
+          "version": 5,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 21577,
+          "fileSize": 20672,
           "enabled": true
         },
         {
@@ -3625,11 +3771,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?sz=64&domain=https://tube.perverzija.com",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/PerverZija.cs3",
-          "version": 1,
+          "version": 3,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 14554,
+          "fileSize": 23832,
           "enabled": true
         },
         {
@@ -3643,11 +3789,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://pimpbunny.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Pimpbunny.cs3",
-          "version": 16,
+          "version": 18,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 36660,
+          "fileSize": 39705,
           "enabled": true
         },
         {
@@ -3734,11 +3880,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.pornhub.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/PornHub.cs3",
-          "version": 7,
+          "version": 9,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 17522,
+          "fileSize": 19320,
           "enabled": true
         },
         {
@@ -3770,11 +3916,11 @@
           ],
           "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.pornslash.com/embed/E3mJAZANNge&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Pornslash.cs3",
-          "version": 2,
+          "version": 4,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 15099,
+          "fileSize": 15435,
           "enabled": true
         },
         {
@@ -3806,11 +3952,11 @@
           ],
           "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://pornwatch.ws/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/PornWatch.cs3",
-          "version": 27,
+          "version": 28,
           "authors": [
             "Kraptor"
           ],
-          "fileSize": 121750,
+          "fileSize": 123473,
           "enabled": true
         },
         {
@@ -3842,11 +3988,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.redgifs.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Redgifs.cs3",
-          "version": 2,
+          "version": 3,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 18315,
+          "fileSize": 18371,
           "enabled": true
         },
         {
@@ -3878,11 +4024,11 @@
           ],
           "iconUrl": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://rou.video&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/RouVideo.cs3",
-          "version": 5,
+          "version": 6,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 26245,
+          "fileSize": 25799,
           "enabled": true
         },
         {
@@ -3950,11 +4096,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sextb.net/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/SexTB.cs3",
-          "version": 17,
+          "version": 18,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 104003,
+          "fileSize": 105948,
           "enabled": true
         },
         {
@@ -3968,11 +4114,11 @@
           ],
           "iconUrl": "http://www.google.com/s2/favicons?domain=https://simpcity.cr/",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/SimpCity.cs3",
-          "version": 9,
+          "version": 11,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 89580,
+          "fileSize": 91502,
           "enabled": true
         },
         {
@@ -3986,11 +4132,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://spankbang.com/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/SpankBang.cs3",
-          "version": 1,
+          "version": 3,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 13232,
+          "fileSize": 15743,
           "enabled": true
         },
         {
@@ -4004,11 +4150,11 @@
           ],
           "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://sxyprn.com&size=16",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Sxyprn.cs3",
-          "version": 9,
+          "version": 11,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 36204,
+          "fileSize": 113045,
           "enabled": true
         },
         {
@@ -4020,13 +4166,13 @@
           "tvTypes": [
             "NSFW"
           ],
-          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://xn--72c9aha0f8ad1l6bi.com&size=128",
+          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://xn--72c9aha0f8ad1lzc.net&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/ThaiPorn.cs3",
-          "version": 3,
+          "version": 4,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 17170,
+          "fileSize": 17168,
           "enabled": true
         },
         {
@@ -4056,13 +4202,13 @@
           "tvTypes": [
             "NSFW"
           ],
-          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://turkhub161.cfd&size=128",
+          "iconUrl": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://turkhub9.lat&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/TurkHub.cs3",
-          "version": 104,
+          "version": 115,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 19481,
+          "fileSize": 34484,
           "enabled": true
         },
         {
@@ -4076,11 +4222,11 @@
           ],
           "iconUrl": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://turkifsa.blog/category/turk-ifsa&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/TurkifsaBlog.cs3",
-          "version": 2,
+          "version": 3,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 12307,
+          "fileSize": 12494,
           "enabled": true
         },
         {
@@ -4110,13 +4256,13 @@
           "tvTypes": [
             "NSFW"
           ],
-          "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://turkporno66.lat&size=128",
+          "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://turkporno75.lat&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/TurkPorno.cs3",
-          "version": 159,
+          "version": 166,
           "authors": [
             "Kraptor"
           ],
-          "fileSize": 37287,
+          "fileSize": 37285,
           "enabled": true
         },
         {
@@ -4148,11 +4294,11 @@
           ],
           "iconUrl": "http://www.google.com/s2/favicons?domain=https://videocelebs.net",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/VideoCelebs.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 29668,
+          "fileSize": 29978,
           "enabled": true
         },
         {
@@ -4238,11 +4384,11 @@
           ],
           "iconUrl": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://wumaobi.com/search/se/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Wumaobi.cs3",
-          "version": 2,
+          "version": 5,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 10568,
+          "fileSize": 13043,
           "enabled": true
         },
         {
@@ -4256,11 +4402,11 @@
           ],
           "iconUrl": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://en.xchina.co/&size=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/XChina.cs3",
-          "version": 4,
+          "version": 7,
           "authors": [
             "ByAyzen"
           ],
-          "fileSize": 11771,
+          "fileSize": 13463,
           "enabled": true
         },
         {
@@ -4274,13 +4420,13 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=xhamster.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/Xhamster.cs3",
-          "version": 12,
+          "version": 13,
           "authors": [
             "kraptor",
             "coxju",
             "SIX"
           ],
-          "fileSize": 21126,
+          "fileSize": 23896,
           "enabled": true
         },
         {
@@ -4313,11 +4459,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=www.xnalgas.com&sz=%size%",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/XNalgas.cs3",
-          "version": 4,
+          "version": 5,
           "authors": [
             "kerimmkirac"
           ],
-          "fileSize": 12633,
+          "fileSize": 12666,
           "enabled": true
         },
         {
@@ -4367,12 +4513,12 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?domain=https://www.xvideos.com&sz=128",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/xVideos.cs3",
-          "version": 7,
+          "version": 8,
           "authors": [
             "ByAyzen",
             "SIX"
           ],
-          "fileSize": 15785,
+          "fileSize": 17889,
           "enabled": true
         },
         {
@@ -4386,11 +4532,11 @@
           ],
           "iconUrl": "https://www.google.com/s2/favicons?sz=64&domain=https://xxxtime.video",
           "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/builds/XXXTime.cs3",
-          "version": 1,
+          "version": 3,
           "authors": [
             "kraptor"
           ],
-          "fileSize": 15701,
+          "fileSize": 96799,
           "enabled": true
         },
         {

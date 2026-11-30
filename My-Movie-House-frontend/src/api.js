@@ -2,12 +2,20 @@ export const API_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VI
 
 const memoryCache = new Map();
 
+// 5-minute TTL for cached GET responses (no indefinite staleness).
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
 const request = async (path, options = {}) => {
   const isGet = !options.method || options.method.toUpperCase() === 'GET';
   const fullUrl = path.startsWith('http') ? path : `${API_BASE}${path}`;
   const shouldCache = isGet && !path.includes('/api/streams') && !path.includes('/live') && !path.includes('/health');
   if (shouldCache && memoryCache.has(fullUrl)) {
-    return memoryCache.get(fullUrl);
+    const cached = memoryCache.get(fullUrl);
+    if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+      return cached.data;
+    }
+    // expired -> evict
+    memoryCache.delete(fullUrl);
   }
 
   const response = await fetch(fullUrl, {
@@ -18,7 +26,7 @@ const request = async (path, options = {}) => {
   if (!response.ok) throw new Error(data?.error || 'The request could not be completed.');
 
   if (shouldCache && data) {
-    memoryCache.set(fullUrl, data);
+    memoryCache.set(fullUrl, { data, ts: Date.now() });
   }
 
   return data;
@@ -34,6 +42,7 @@ const queryString = (values) => {
 
 export const api = {
   getCatalogs: () => request('/api/catalogs'),
+  getHome: () => request('/api/home'),   // single-response home bootstrap (catalogs + first items)
   getCatalog: (addonId, type, catalogId, extra = {}) => (
     request(`/api/catalog/${encodeURIComponent(addonId)}/${encodeURIComponent(type)}/${encodeURIComponent(catalogId)}?${queryString(extra)}`)
   ),

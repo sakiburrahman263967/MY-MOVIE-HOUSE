@@ -17,6 +17,10 @@ export default function MovieCard({ item, progressPercent }) {
               src={item.poster}
               alt={title}
               loading="lazy"
+              decoding="async"
+              width={600}
+              height={900}
+              style={{ aspectRatio: '2 / 3' }}
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />

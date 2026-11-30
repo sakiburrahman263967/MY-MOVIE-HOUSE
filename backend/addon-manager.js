@@ -158,6 +158,45 @@ export function isEmbedStreamUrl(url) {
   );
 }
 
+// Audio codecs browsers cannot decode natively; require server ffmpeg transcode (AAC).
+// Matches AC3, EAC3, DTS (and variants) even when the container is a browser-safe MP4.
+const UNSAFE_AUDIO_CODEC_RE = /(ac3|ac-3|eac3|e-ac3|e-ac-3|dts(-hd|-ma)?|dtsma|dtshd|dca|ddp|dd\+|dolby digital)/i;
+
+export function hasUnsafeAudioCodec(stream) {
+  if (!stream) return false;
+  const candidates = [];
+  const push = (v) => { if (v != null && v !== '') candidates.push(String(v)); };
+
+  push(stream.audioCodec);
+  push(stream.codec);
+  push(stream.sound);
+  push(stream.name);
+  push(stream.title);
+  push(stream.description);
+  push(stream.filename);
+  push(stream.behaviorHints?.filename);
+  push(stream.behaviorHints?.audioCodec);
+  push(stream.behaviorHints?.audio);
+  push(stream.behaviorHints?.audioCodecName);
+
+  if (Array.isArray(stream.audioTracks)) {
+    for (const t of stream.audioTracks) {
+      push(t?.codec);
+      push(t?.codec_name);
+      push(t?.codecName);
+      push(t?.title);
+      push(t?.name);
+      push(t?.language);
+    }
+  }
+  if (Array.isArray(stream.audio)) {
+    for (const t of stream.audio) { push(t?.codec); push(t?.codec_name); push(t?.title); push(t?.name); }
+  }
+
+  const text = candidates.join(' ');
+  return UNSAFE_AUDIO_CODEC_RE.test(text);
+}
+
 export function isDirectPlayable(stream) {
   if (!stream || !stream.url) return false;
   if (isEmbedStreamUrl(stream.url)) return false;
@@ -167,6 +206,9 @@ export function isDirectPlayable(stream) {
   if (url.includes('.mkv')) return false;
   // Pixeldrain links frequently hit 403 Forbidden IP bandwidth limits
   if (url.includes('pixeldrain.dev') || url.includes('pixeldrain.com')) return false;
+
+  // Browser-safe container but unsafe audio (AC3/EAC3/DTS...) -> force transcode route
+  if (hasUnsafeAudioCodec(stream)) return false;
 
   return (
     url.includes('.m3u8') ||
@@ -374,18 +416,11 @@ export class AddonManager {
     this.homeCatalogSections = Array.isArray(saved?.homeCatalogSections) ? saved.homeCatalogSections : null;
 
     if (saved && Array.isArray(saved.addons)) {
-      const savedMap = new Map(saved.addons.map((a) => [a.id, a]));
-
-      // Keep defaults with saved enabled status
-      const base = DEFAULT_ADDONS.map((d) => {
-        const item = savedMap.get(d.id);
-        return item ? { ...d, enabled: item.enabled } : { ...d };
-      });
-
-      // Append custom addons
-      const defaultIds = new Set(DEFAULT_ADDONS.map((d) => d.id));
-      const custom = saved.addons.filter((a) => !defaultIds.has(a.id));
-      this.addons = [...base, ...custom];
+      // Saved state is the SINGLE SOURCE OF TRUTH.
+      // Do NOT re-merge DEFAULT_ADDONS: a deleted addon (even a non-builtin
+      // default) must not come back on restart. Only a fresh install with no
+      // saved state seeds DEFAULT_ADDONS.
+      this.addons = saved.addons.map((a) => ({ ...a }));
     } else {
       this.addons = DEFAULT_ADDONS.map((addon) => ({ ...addon }));
     }
@@ -503,6 +538,8 @@ export class AddonManager {
     this.catalogCache.clear();
     this.allCatalogsCache = null;
     this.allCatalogsCacheTime = 0;
+    // also clear custom scraped metadata (was previously left stale)
+    this.customMetaCache.clear();
   }
 
   async refreshAddons() {
@@ -531,7 +568,7 @@ export class AddonManager {
     }
 
     try {
-      const response = await fetchWithTimeout(addon.url, { headers: { accept: 'application/json' } }, 4500);
+      const response = await fetchWithTimeout(addon.url, { headers: { accept: 'application/json' } }, 2000); // ~2s short timeout; stale-on-error below
       if (!response.ok) throw new Error(`Addon manifest returned HTTP ${response.status}`);
       const manifest = await response.json();
       if (!manifest || typeof manifest !== 'object' || !Array.isArray(manifest.resources)) {
@@ -553,10 +590,22 @@ export class AddonManager {
 
   async getAllCatalogs() {
     const now = Date.now();
-    if (this.allCatalogsCache && (now - this.allCatalogsCacheTime < 300000)) {
-      return this.allCatalogsCache;
+    const cached = this.allCatalogsCache;
+    // fresh cache -> return immediately
+    if (cached && (now - this.allCatalogsCacheTime < 300000)) {
+      return cached;
     }
+    const refresh = this._rebuildAllCatalogs();   // rebuild (remote addons ~2s timeout; stale-on-error)
+    // stale-while-revalidate: serve stale cached data if addon is slow/down; refresh in background
+    if (cached) {
+      refresh.catch(() => {});
+      return cached;
+    }
+    return refresh;
+  }
 
+  async _rebuildAllCatalogs() {
+    const now = Date.now();
     const enabled = this.addons.filter((addon) => addon.enabled);
 
     // 1. Native TMDB Catalogs if tmdb-builtin is enabled
@@ -631,7 +680,7 @@ export class AddonManager {
     // TMDB catalogs come first for highest reliability & beauty, followed by remote addons and CloudStream
     const all = [...tmdbCatalogs, ...remoteCatalogs, ...csCatalogs];
     this.allCatalogsCache = all;
-    this.allCatalogsCacheTime = now;
+    this.allCatalogsCacheTime = Date.now();   // refresh timestamp on background rebuild
     return all;
   }
 

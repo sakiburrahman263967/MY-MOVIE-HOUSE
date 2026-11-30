@@ -2,28 +2,71 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import MovieCard from './MovieCard.jsx';
 
-export default function ContentRow({ catalog, onSeeMoreSite }) {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+const ROW_CACHE_PREFIX = 'mmh_row_';
+const readStorage = (key, fallback = null) => {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+};
+const writeStorage = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+};
+
+export default function ContentRow({ catalog, onSeeMoreSite, lazy = false, isPriority = false }) {
+  const [items, setItems] = useState(() => {
+    // stale-while-revalidate: hydrate instantly from cache
+    const cached = readStorage(ROW_CACHE_PREFIX + [catalog.addonId, catalog.type, catalog.id].join(':'));
+    return Array.isArray(cached?.items) ? cached.items.slice(0, 20) : [];
+  });
+  const [loading, setLoading] = useState(() => {
+    const cached = readStorage(ROW_CACHE_PREFIX + [catalog.addonId, catalog.type, catalog.id].join(':'));
+    return !(Array.isArray(cached?.items) && cached.items.length > 0); // no spinner when cache available
+  });
   const [error, setError] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
   const scrollRef = useRef(null);
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(!lazy || isPriority); // lazy rows start hidden
+  const hasLoadedRef = useRef(false);
+
+  // Task 3C-2: IntersectionObserver -> load other addon rows lazily near viewport
+  useEffect(() => {
+    if (!lazy || isPriority || visible) return undefined;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setVisible(true); return undefined; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setVisible(true); io.disconnect(); }
+    }, { rootMargin: '400px 0px', threshold: 0.01 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [lazy, isPriority, visible]);
 
   useEffect(() => {
+    if (!visible) return undefined;                 // don't fetch until near viewport (or TMDB priority)
+    if (hasLoadedRef.current) return undefined;
+    hasLoadedRef.current = true;
     let active = true;
-    setLoading(true);
+    const cacheKey = ROW_CACHE_PREFIX + [catalog.addonId, catalog.type, catalog.id].join(':');
+    // stale-while-revalidate: show cached, fetch fresh silently
+    const cached = readStorage(cacheKey);
+    if (Array.isArray(cached?.items) && cached.items.length > 0) {
+      setItems(cached.items.slice(0, 20));
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     setError('');
     api.getCatalog(catalog.addonId, catalog.type, catalog.id)
-      .then((data) => { if (active) setItems(data); })
+      .then((data) => {
+        if (!active) return;
+        const list = Array.isArray(data) ? data : [];
+        setItems(list);
+        writeStorage(cacheKey, { items: list.slice(0, 20), ts: Date.now() });   // cache first ~20
+      })
       .catch((reason) => {
-        if (active) {
-          setItems([]);
-          setError(reason.message);
-        }
+        if (active) { setItems((prev) => (prev.length ? prev : [])); setError(prev => reason.message); }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [catalog.addonId, catalog.type, catalog.id]);
+  }, [catalog.addonId, catalog.type, catalog.id, visible]);
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -34,8 +77,24 @@ export default function ContentRow({ catalog, onSeeMoreSite }) {
 
   if (!loading && items.length === 0 && !error) return null;
 
+  if (!visible && !isPriority) {
+    return (
+      <section ref={sectionRef} className="group/row relative mb-8" aria-hidden="true">
+        <div className="mb-3.5 h-5 w-40 animate-pulse rounded bg-white/10" />
+        <div className="no-scrollbar flex gap-4 overflow-x-auto pb-4 pt-1 px-1">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="w-36 shrink-0 sm:w-44 md:w-48">
+              <div className="aspect-[2/3] animate-pulse rounded-2xl bg-white/5 border border-white/10" />
+              <div className="mt-2.5 h-3.5 w-3/4 animate-pulse rounded bg-white/10" />
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="group/row relative mb-8">
+    <section ref={sectionRef} className="group/row relative mb-8">
       <div className="mb-3.5 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="h-4 w-1.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50" />

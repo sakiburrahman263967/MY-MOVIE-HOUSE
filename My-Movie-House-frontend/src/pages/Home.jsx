@@ -8,6 +8,9 @@ import VideoPlayer from '../components/VideoPlayer.jsx';
 
 export const getCatalogKey = (cat) => `${cat.addonId}:${cat.type}:${cat.id}`;
 
+// Task 3C-2: TMDB rows render first
+const isTmdbCat = (cat) => cat?.addonId === 'tmdb-builtin' || String(cat?.addonId || '').startsWith('tmdb');
+
 const isAdultCat = (cat) => {
   const t = `${cat.addonId} ${cat.addonName} ${cat.name} ${cat.id}`.toLowerCase();
   return (
@@ -140,19 +143,35 @@ export default function Home() {
   const dragDeltaX = useRef(0);
   const isDragging = useRef(false);
 
-  // Fast, non-blocking parallel catalog loading
+  // Fast, non-blocking parallel catalog loading + stale-while-revalidate (localStorage)
+  const HOME_CACHE_KEY = 'mmh_home_catalogs';
+  const readHomeCache = () => { try { const v = localStorage.getItem(HOME_CACHE_KEY); return v ? JSON.parse(v) : null; } catch { return null; } };
+  const writeHomeCache = (value) => { try { localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(value)); } catch {} };
+
   useEffect(() => {
     let active = true;
+
+    // 1. Render cached instantly (no spinner); 2. fetch fresh in background; 3. update silently.
+    const cached = readHomeCache();
+    if (cached && Array.isArray(cached.catalogs) && cached.catalogs.length > 0) {
+      setAllCatalogs(cached.catalogs);
+      if (Array.isArray(cached.sliderItems)) setSliderItems(cached.sliderItems);
+      setLoading(false);                 // no spinner when cache available
+    } else {
+      setLoading(true);                  // skeleton handled by ContentRow when no cache
+    }
 
     api.getCatalogs()
       .then((cats) => {
         if (!active) return;
         const browseable = (cats || []).filter((cat) => !cat.extraRequired?.includes('search'));
-        setAllCatalogs(browseable);
+        // Task 3C-2: render TMDB rows first (don't block page on other addons)
+        const sorted = [...browseable].sort((a, b) => (isTmdbCat(b) ? 1 : 0) - (isTmdbCat(a) ? 1 : 0));
+        setAllCatalogs(sorted);
         setLoading(false);
 
         // Fetch top catalogs for hero slider
-        const targetCatalogs = browseable.slice(0, 3);
+        const targetCatalogs = sorted.slice(0, 3);
         Promise.allSettled(
           targetCatalogs.map((cat) => api.getCatalog(cat.addonId, cat.type, cat.id))
         ).then((results) => {
@@ -166,21 +185,23 @@ export default function Home() {
           const unique = Array.from(
             new Map(candidates.map((item) => [item.id, item])).values()
           );
-          if (unique.length > 0) {
-            setSliderItems(unique.slice(0, 7));
+          const slider = unique.slice(0, 7);
+          if (slider.length > 0) {
+            setSliderItems(slider);
           }
+          // persist home cache: catalogs + slider (+ first ~20/row handled by ContentRow cache)
+          writeHomeCache({ catalogs: sorted, sliderItems: slider.length ? slider : (cached?.sliderItems || []), ts: Date.now() });
         });
       })
       .catch((reason) => {
         if (active) {
-          setError(reason.message);
+          // stale-while-revalidate: keep cached data on error; only surface error if nothing cached
+          if (!(cached && Array.isArray(cached.catalogs) && cached.catalogs.length > 0)) setError(reason.message);
           setLoading(false);
         }
       });
 
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, []);
 
   const displayedCatalogs = useMemo(() => {
@@ -344,6 +365,7 @@ export default function Home() {
                 alt=""
                 loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 className="h-full w-full object-cover object-center"
               />
             ) : currentHero.poster ? (
@@ -352,6 +374,7 @@ export default function Home() {
                 alt=""
                 loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 className="h-full w-full object-cover object-top opacity-60 blur-xs scale-105"
               />
             ) : null}
@@ -613,12 +636,14 @@ export default function Home() {
         </div>
       )}
 
-      {/* Catalog Content Rows */}
+      {/* Catalog Content Rows: TMDB first, others lazy-loaded via IntersectionObserver */}
       {displayedCatalogs.map((catalog) => (
         <ContentRow
           key={`${catalog.addonId}-${catalog.type}-${catalog.id}`}
           catalog={catalog}
           onSeeMoreSite={handleOpenSeeMore}
+          isPriority={isTmdbCat(catalog)}
+          lazy={!isTmdbCat(catalog)}
         />
       ))}
 

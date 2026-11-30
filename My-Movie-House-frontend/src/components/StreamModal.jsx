@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { api } from '../api.js';
 import VideoPlayer from './VideoPlayer.jsx';
 import { parseStreamDetails } from '../utils/streamParser.js';
+import { isEmbedUrl } from './VideoPlayer.jsx';
 
 const labelFor = (stream) => stream.name || stream.title || stream.behaviorHints?.filename || stream.addonName || 'Stream';
 
@@ -15,6 +16,7 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeFilter, setActiveFilter] = useState('all'); // all, 4k, 1080p, 720p, bdix, hubcloud
+  const [showAllSources, setShowAllSources] = useState(false); // Task 3B: show first 10 then expand
 
   useEffect(() => {
     let active = true;
@@ -53,6 +55,28 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
       return true;
     });
   }, [streams, activeFilter]);
+
+  // Task 3B sorting + badge helpers
+  const isEmbed = (s) => Boolean(s?.url && isEmbedUrl(s.url)) || Boolean(s?.externalUrl && isEmbedUrl(s.externalUrl));
+  const isDirect = (s) => {
+    const u = (s?.url || s?.externalUrl || '').toLowerCase();
+    if (!u || isEmbed(s)) return false;
+    if (u.includes('.mkv')) return false;
+    if (/ac3|eac3|e-ac3|dts|dca|ddp/.test(u)) return false;
+    return u.includes('.mp4') || u.includes('.m3u8') || u.includes('/api/proxy/stream') || u.includes('/api/transcode/stream');
+  };
+  const isChecked = (s) => s?.status === 'ok' || s?.health === 'ok' || s?.checked === true || (typeof s?.latency === 'number' && s.latency > 0 && !s?.error);
+  const isLive = (s) => Boolean(s?.isLive) || s?.type === 'live' || s?.type === 'tv';
+  const sortSources = (list) => [...(list || [])].sort((a, b) => {
+    const ae = isEmbed(a) ? 1 : 0; const be = isEmbed(b) ? 1 : 0;
+    if (ae !== be) return ae - be;                 // Embed last
+    const ad = isDirect(a) ? 1 : 0; const bd = isDirect(b) ? 1 : 0;
+    if (ad !== bd) return bd - ad;                 // Direct first
+    const ac = isChecked(a) ? 1 : 0; const bc = isChecked(b) ? 1 : 0;
+    return bc - ac;                                // checked first
+  });
+
+  const sortedStreams = useMemo(() => sortSources(filteredStreams), [filteredStreams]);
 
   if (selected) {
     return (
@@ -158,7 +182,7 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-2.5">
-              {filteredStreams.map((stream, index) => {
+              {sortedStreams.slice(0, showAllSources ? sortedStreams.length : 10).map((stream, index) => {
                 const details = parseDetails(stream);
 
                 return (
@@ -205,6 +229,18 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
                               BDIX ⚡
                             </span>
                           )}
+                          {isEmbed(stream) && (
+                            <span className="rounded bg-amber-500/20 px-1.5 py-0.2 text-[9px] font-bold text-amber-300 border border-amber-400/30">Embed</span>
+                          )}
+                          {!isEmbed(stream) && isDirect(stream) && (
+                            <span className="rounded bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300 border border-emerald-400/30">Direct</span>
+                          )}
+                          {isLive(stream) && (
+                            <span className="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-400/30">Live</span>
+                          )}
+                          {isChecked(stream) && (
+                            <span className="rounded bg-cyan-500/20 px-1.5 py-0.2 text-[9px] font-bold text-cyan-300 border border-cyan-400/30">Checked</span>
+                          )}
                         </div>
 
                         <p className="mt-1 line-clamp-1 text-xs text-white/60 group-hover:text-white/80 transition">
@@ -227,6 +263,15 @@ export default function StreamModal({ type, id, title, poster, onClose }) {
                   </button>
                 );
               })}
+              {sortedStreams.length > 10 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllSources((v) => !v)}
+                  className="mt-1 w-full rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 px-3 py-1.5 text-[11px] font-bold transition"
+                >
+                  {showAllSources ? ('Show less (' + sortedStreams.length + ')') : ('Show more (' + (sortedStreams.length - 10) + ' more of ' + sortedStreams.length + ')')}
+                </button>
+              )}
             </div>
           )}
         </div>

@@ -7,10 +7,19 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { Readable } from 'stream';
 import { spawn, execFileSync } from 'child_process';
+import { createRequire } from 'module';
 import { AddonManager } from './addon-manager.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Bundled ffmpeg/ffprobe (do NOT rely on system PATH; works on Render).
+// Backend is ESM ("type": "module"); use createRequire for the CJS packages.
+const require = createRequire(import.meta.url);
+const ffmpegStatic = require('ffmpeg-static'); // string | null
+const ffprobeStatic = require('ffprobe-static'); // { path, ... }
+const FFMPEG_PATH = process.env.FFMPEG_PATH || ffmpegStatic || 'ffmpeg';
+const FFPROBE_PATH = process.env.FFPROBE_PATH || ffprobeStatic?.path || 'ffprobe';
 import { fetchPlatformContent, resolveImdbId, validateTmdbKey, fetchTmdbSeasonEpisodes, searchTmdbId, fetchTmdbSimilar, fetchPersonCredits } from './tmdb.js';
 import { cloudstreamManager } from './cloudstream-manager.js';
 import { iptvManager } from './iptv-manager.js';
@@ -36,9 +45,10 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', supabase: isSupabaseConfigured }));
-app.get('/api/config', (_req, res) => res.json(addonManager.getConfig()));
+app.get('/api/config', (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(addonManager.getConfig()); });
 app.post('/api/config', async (req, res, next) => {
   try {
+    res.setHeader('Cache-Control', 'no-store');
     const { tmdbApiKey, homeCatalogSections } = req.body || {};
     if (tmdbApiKey) {
       const isValid = await validateTmdbKey(tmdbApiKey);
@@ -58,7 +68,7 @@ app.get('/api/validate-tmdb', async (req, res) => {
   res.json({ valid });
 });
 
-app.get('/api/addons', (_req, res) => res.json(addonManager.list()));
+app.get('/api/addons', (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(addonManager.list()); });
 
 app.post('/api/addons', async (req, res, next) => {
   const { url, name } = req.body || {};
@@ -99,8 +109,37 @@ app.patch('/api/addons/:id/toggle', (req, res) => {
   return res.json(addon);
 });
 
+
+// Task 3C-3: single-response home bootstrap. First few catalogs + first items in one call. Cached.
+const HOME_CATALOG_CACHE = 'public, s-maxage=300, stale-while-revalidate=3600';
+app.get('/api/home', async (_req, res, next) => {
+  try {
+    const HOME_ROWS = 12;     // first few catalogs
+    const HOME_ITEMS = 20;    // first set of items per row
+    const all = await addonManager.getAllCatalogs();
+    const browseable = (all || []).filter((cat) => !(cat.extraRequired && cat.extraRequired.includes('search')));
+    // TMDB first
+    browseable.sort((a, b) => (String(b.addonId || '').startsWith('tmdb') ? 1 : 0) - (String(a.addonId || '').startsWith('tmdb') ? 1 : 0));
+    const catalogs = browseable.slice(0, HOME_ROWS);
+    const rows = await Promise.allSettled(catalogs.map(async (cat) => {
+      try {
+        const items = await addonManager.getCatalog(cat.addonId, cat.type, cat.id);
+        return { ...cat, items: (Array.isArray(items) ? items : []).slice(0, HOME_ITEMS) };
+      } catch {
+        return { ...cat, items: [] };   // stale/empty fallback; row still rendered
+      }
+    }));
+    const rowsOut = rows.map((r, i) => (r.status === 'fulfilled' ? r.value : { ...catalogs[i], items: [] }));
+    res.setHeader('Cache-Control', HOME_CATALOG_CACHE);
+    res.json({ catalogs, rows: rowsOut });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get('/api/catalogs', async (_req, res, next) => {
   try {
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     res.json(await addonManager.getAllCatalogs());
   } catch (error) {
     next(error);
@@ -110,6 +149,7 @@ app.get('/api/catalogs', async (_req, res, next) => {
 app.get('/api/catalog/:addonId/:type/:catalogId', async (req, res, next) => {
   try {
     const { genre, skip, search, page, country, classic, year, category, section, letter } = req.query;
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     res.json(await addonManager.getCatalog(req.params.addonId, req.params.type, req.params.catalogId, {
       ...(genre ? { genre } : {}),
       ...(skip ? { skip } : {}),
@@ -175,6 +215,7 @@ app.post('/api/addons/refresh', async (_req, res, next) => {
 
 app.get('/api/streams/:type/:id', async (req, res, next) => {
   try {
+    res.setHeader('Cache-Control', 'no-store');
     res.json(await addonManager.getStreams(req.params.type, req.params.id));
   } catch (error) {
     next(error);
@@ -183,6 +224,7 @@ app.get('/api/streams/:type/:id', async (req, res, next) => {
 
 app.get('/api/streams/:type/:id/live', async (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders?.();
@@ -977,7 +1019,7 @@ async function probeSource(url, customHeaders = {}) {
         args.push('-user_agent', userAgent);
       }
       args.push(url);
-      const proc = spawn('ffprobe', args, { timeout: 6000 });
+      const proc = spawn(FFPROBE_PATH, args, { timeout: 6000 });
       let out = '';
       let err = '';
       proc.stdout.on('data', (d) => { out += d.toString(); });
@@ -1247,7 +1289,7 @@ app.get('/api/transcode/stream', async (req, res) => {
 
   let ffmpeg;
   try {
-    ffmpeg = spawn('ffmpeg', args);
+    ffmpeg = spawn(FFMPEG_PATH, args);
   } catch (err) {
     activeTranscodes = Math.max(0, activeTranscodes - 1);
     if (!res.headersSent) {
@@ -1319,7 +1361,7 @@ let qsvListed = null;
 function hasQsvEncoder() {
   if (qsvListed !== null) return qsvListed;
   try {
-    const out = execFileSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8', timeout: 5000 });
+    const out = execFileSync(FFMPEG_PATH, ['-hide_banner', '-encoders'], { encoding: 'utf8', timeout: 5000 });
     qsvListed = out.includes('h264_qsv');
   } catch {
     qsvListed = false;
@@ -1444,7 +1486,7 @@ function spawnHlsJob(ctx, encoder) {
   const args = buildHlsArgs({ ...ctx, encoder });
   console.log(`[HLS TRANSCODE START ${jobId}] encoder=${encoder} src=${ctx.inputUrl.slice(0, 80)}...`);
 
-  const child = spawn('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(FFMPEG_PATH, args, { stdio: ['ignore', 'pipe', 'pipe'] });
   const stderrLines = [];
   const job = { child, startTime: Date.now(), url: ctx.inputUrl, stderrLines, cancelled: false, encoder };
   activeHlsJobs.set(jobId, job);

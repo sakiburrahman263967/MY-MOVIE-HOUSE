@@ -365,6 +365,7 @@ export default function VideoPlayer({
   const [usePlayDrivePlayer, setUsePlayDrivePlayer] = useState(false);
   const [isResolvingDirect, setIsResolvingDirect] = useState(false);
   const failedUrlsRef = useRef(new Set());
+  const failedStreamUrlsRef = useRef(new Set()); // Task 3B: URLs that failed -> skip; stop when all exhausted
   const stallTimerRef = useRef(null);
   const consecutiveFailuresRef = useRef(0);
   const transcodeAbortControllerRef = useRef(null);
@@ -442,14 +443,28 @@ export default function VideoPlayer({
       });
   }, [id, type, showOsd]);
 
+  // Task 5: Detail/parent fetches streams and passes them in; only fetch here if opened WITHOUT any provided streams.
+  const hasProvidedStreams = (initialAllStreams && initialAllStreams.length > 0) || Boolean(initialStream);
   useEffect(() => {
-    if ((initialAllStreams && initialAllStreams.length > 0) || initialStream) return;
+    if (hasProvidedStreams) return;   // don't duplicate api.getStreams when streams already provided
     fetchStandaloneStreams();
-  }, [initialAllStreams, initialStream, fetchStandaloneStreams]);
+  }, [hasProvidedStreams, fetchStandaloneStreams]);
 
   const rawUrl = directUrl || stream?.url;
   const effectiveUrl = (rawUrl && rawUrl.startsWith('/api/')) ? `${API_BASE}${rawUrl}` : rawUrl;
   const isEmbed = (!directUrl && isEmbedUrl(stream?.url)) || usePlayDrivePlayer;
+
+  // Task 4: automatically use /api/transcode/stream for AC3/HEVC/MKV etc.; spinner while converting. Manual "Fix Audio/Video" also available.
+  const transcodingSource = needsTranscode(rawUrl);
+  useEffect(() => {
+    if (isEmbed) return;
+    if (!rawUrl) return;
+    if (directUrl) return;                       // already redirected (e.g. /api/transcode/stream or HLS)
+    if (String(rawUrl).includes('/api/transcode/stream')) return;
+    if (transcodingSource) {
+      requestTranscodeStream(rawUrl, currentAudioTrack || 0);
+    }
+  }, [rawUrl, directUrl, isEmbed, transcodingSource, currentAudioTrack, requestTranscodeStream]);
   const activeStreamInfo = parseStreamInfo(stream);
 
   const getIframeSrc = () => {
@@ -632,6 +647,35 @@ export default function VideoPlayer({
     }
   }, [showOsd]);
 
+  // Task 4: detect sources that need server transcode (/api/transcode/stream)
+  const needsTranscode = (srcUrl = '') => {
+    const u = String(srcUrl || '').toLowerCase();
+    if (!u) return false;
+    if (u.includes('/api/transcode/stream') || u.includes('/api/transcode/hls') || u.includes('/transcode/hls')) return false;
+    if (u.includes('.mkv') || u.includes('mkv')) return true;
+    if (/hevc|h265|h.265|x265|hev1|hvc1/.test(u)) return true;
+    if (/ac3|eac3|e-ac3|ac-3|dts|dca|ddp|atmos/.test(u)) return true;
+    if (u.includes('.m2ts') || u.includes('.m2t')) return true;
+    return false;
+  };
+
+  // Task 4: route through /api/transcode/stream (web-safe H.264 + AAC); spinner while converting
+  const requestTranscodeStream = useCallback((srcUrl, track = 0) => {
+    if (!srcUrl) return null;
+    const lower = String(srcUrl).toLowerCase();
+    if (lower.includes('/api/transcode/stream')) return srcUrl; // already transcoding
+    const base = (srcUrl.startsWith('/api/') ? `${API_BASE}${srcUrl}` : srcUrl);
+    const transcodeUrl = `${API_BASE}/api/transcode/stream?url=${encodeURIComponent(base)}&audioTrack=${Number.isFinite(track) ? track : 0}`;
+    setIsTranscoding(true);
+    setIsBuffering(true);
+    setError('');
+    setPlaybackMode('transcoded');
+    setMkvCodecWarning(false);
+    setDirectUrl(transcodeUrl);
+    showOsd('⚡ Converting Audio/Video for browser...');
+    return transcodeUrl;
+  }, [showOsd]);
+
   const handleVideoError = useCallback((specificReason = '') => {
     if (stallTimerRef.current) {
       clearTimeout(stallTimerRef.current);
@@ -653,47 +697,45 @@ export default function VideoPlayer({
     // RESCUE IT with HLS transcode once before failing!
     if (!autoTranscodeAttemptedRef.current && currentSrc && (!directUrl || !directUrl.includes('/transcode/hls/'))) {
       autoTranscodeAttemptedRef.current = true;
-      console.warn('[PLAYER] Direct play failed. Attempting HLS transcode rescue for:', currentSrc);
-      requestHlsTranscode(currentSrc, currentAudioTrack || 0);
+      console.warn('[PLAYER] Direct play failed. Attempting /api/transcode/stream rescue for:', currentSrc);
+      requestTranscodeStream(currentSrc, currentAudioTrack || 0);
       return;
     }
 
-    // 2. Mark current directUrl and streamUrl as permanently failed
+    // 2. Mark current directUrl and streamUrl as permanently failed (no retry of a URL already in failedStreamUrlsRef)
     if (directUrl) {
       failedUrlsRef.current.add(directUrl);
       sessionFailedUrlsRef.current.add(directUrl);
+      failedStreamUrlsRef.current.add(directUrl);
       setDirectUrl(null);
     }
     if (currentSrc) {
       failedUrlsRef.current.add(currentSrc);
       sessionFailedUrlsRef.current.add(currentSrc);
+      failedStreamUrlsRef.current.add(currentSrc);
     }
 
     setIsTranscoding(false);
     killCurrentTranscodeJob();
 
-    // 3. Fallback counter check (max 3 auto-fallbacks)
+    // 3. extra safety counter on top of the failed-URL set; never infinite
     autoFallbackAttemptsRef.current += 1;
-    if (autoFallbackAttemptsRef.current > 3) {
-      const errMsg = specificReason || 'Multiple stream servers failed to play.';
-      showOsd(`❌ ${errMsg}`);
-      setError(`${errMsg} Please select another server from the Server menu (Servers: ${allStreams.length}), use PlayDrive Player, or launch in Desktop PotPlayer.`);
-      return;
-    }
 
-    // 4. Auto-fallback to next server in the dropdown, skipping dead/unreachable servers
+    // 4. Auto-fallback to next server, SKIPPING any URL already in failedStreamUrlsRef. No % length wrap; no infinite loop.
     const isUnreachableHost = (url = '') => {
       const u = url.toLowerCase();
       return u.includes('circleftp.net') || u.includes('103.96.104.6') || u.includes('103.203.93.');
     };
 
     const candidateStreams = allStreams.filter((s) => {
-      if (!s?.url) return false;
-      if (failedUrlsRef.current.has(s.url) || sessionFailedUrlsRef.current.has(s.url)) return false;
+      const u = s?.url || s?.externalUrl;
+      if (!u) return false;
+      if (failedStreamUrlsRef.current.has(u)) return false;   // already failed -> skip
+      if (failedUrlsRef.current.has(u) || sessionFailedUrlsRef.current.has(u)) return false;
       return true;
     });
 
-    if (candidateStreams.length > 0) {
+    if (candidateStreams.length > 0 && autoFallbackAttemptsRef.current <= allStreams.length + 1) {
       const nextStream = candidateStreams.find((s) => !isUnreachableHost(s.url)) || candidateStreams[0];
       const nextInfo = parseStreamInfo(nextStream);
       const prevInfo = parseStreamInfo(stream);
@@ -704,12 +746,20 @@ export default function VideoPlayer({
       return;
     }
 
-    setError('All available stream servers failed to play. Please choose a different title or launch in Desktop PotPlayer.');
-  }, [directUrl, stream, effectiveUrl, allStreams, currentAudioTrack, showOsd, handleSwitchServer, requestHlsTranscode, killCurrentTranscodeJob]);
+    // 5. ALL sources failed -> stop loop, clear message + Retry button (handleRetryPlayback)
+    const errMsg = specificReason || 'All available stream servers failed to play.';
+    showOsd(`❌ ${errMsg}`);
+    setError(`${errMsg} No working sources remain. Click Retry to start over, choose another server, use PlayDrive Player, or launch in Desktop PotPlayer.`);
+  }, [directUrl, stream, effectiveUrl, allStreams, currentAudioTrack, showOsd, handleSwitchServer, requestHlsTranscode, requestTranscodeStream, killCurrentTranscodeJob]);
 
   const handleRetryPlayback = () => {
     failedUrlsRef.current.clear();
+    failedStreamUrlsRef.current.clear();   // clear failed-URL set
+    sessionFailedUrlsRef.current.clear();
     consecutiveFailuresRef.current = 0;
+    autoFallbackAttemptsRef.current = 0;
+    autoTranscodeAttemptedRef.current = false;
+    setIsTranscoding(false);
     setError('');
     if (allStreams.length > 0) {
       handleSwitchServer(allStreams[0]);
@@ -2193,7 +2243,8 @@ export default function VideoPlayer({
           <iframe
             src={getIframeSrc()}
             title={title}
-            className="h-full w-full border-0 bg-black"
+            className="absolute inset-0 h-full w-full border-0 bg-black"
+            style={{ width: '100%', height: '100%' }}
             referrerPolicy="no-referrer-when-downgrade"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
             allowFullScreen
@@ -2294,7 +2345,7 @@ export default function VideoPlayer({
               </div>
             </div>
             <div className="max-w-md bg-[#0b1329] p-5 rounded-2xl border border-cyan-500/40 shadow-2xl">
-              <h3 className="text-base font-bold text-white mb-1">Transcoding to H.264 (HLS)</h3>
+              <h3 className="text-base font-bold text-white mb-1">Converting Audio/Video for browser...</h3>
               <p className="text-xs text-cyan-200/80 mb-3 leading-relaxed">
                 Converting HEVC / MKV video into browser-native HLS stream with instant start and working seek...
               </p>
@@ -2338,7 +2389,7 @@ export default function VideoPlayer({
         {/* Live Resource Scanner Overlay (Removed in favor of clean background stream loading) */}
 
         {/* MKV / Codec Audio-Only Black Screen Warning Banner */}
-        {mkvCodecWarning && !error && !isTranscoding && (!directUrl || (!directUrl.includes('/transcode/hls/') && !directUrl.includes('/api/transcode/hls/'))) && (
+        {!isEmbed && mkvCodecWarning && !error && !isTranscoding && (!directUrl || (!directUrl.includes('/transcode/hls/') && !directUrl.includes('/api/transcode/hls/'))) && (
           <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm p-6 text-center animate-fadeIn">
             <div className="relative max-w-md rounded-2xl bg-[#0f172a] p-6 border border-amber-500/40 text-amber-200 shadow-2xl">
               <button
@@ -2359,7 +2410,7 @@ export default function VideoPlayer({
                   onClick={() => {
                     const raw = stream?.url || effectiveUrl;
                     if (raw) {
-                      requestHlsTranscode(raw, currentAudioTrack || 0);
+                      requestTranscodeStream(raw, currentAudioTrack || 0);   // /api/transcode/stream
                     }
                   }}
                   className="w-full sm:w-auto rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition shadow-md flex items-center justify-center gap-1.5"
@@ -2437,10 +2488,16 @@ export default function VideoPlayer({
                   <span>🔗</span> Open Original Link
                 </button>
                 <button
+                  onClick={() => requestTranscodeStream(stream?.url || effectiveUrl, currentAudioTrack || 0)}
+                  className="rounded-xl bg-cyan-600 px-4 py-2 text-xs font-bold text-white hover:bg-cyan-500 transition shadow-md flex items-center gap-1.5"
+                >
+                  <span>🔧</span> Fix Audio/Video
+                </button>
+                <button
                   onClick={handleRetryPlayback}
                   className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 transition shadow-md flex items-center gap-1.5"
                 >
-                  <span>🔄</span> Retry Direct
+                  <span>🔄</span> Retry
                 </button>
                 {allStreams.length > 1 && (
                   <button

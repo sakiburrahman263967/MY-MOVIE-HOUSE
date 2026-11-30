@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api, library } from '../api.js';
-import VideoPlayer, { parseStreamInfo } from '../components/VideoPlayer.jsx';
+import VideoPlayer, { parseStreamInfo, isEmbedUrl } from '../components/VideoPlayer.jsx';
 import MovieCard from '../components/MovieCard.jsx';
 
 export default function Detail() {
@@ -19,6 +19,7 @@ export default function Detail() {
   const [streamsLoading, setStreamsLoading] = useState(false);
   const [selectedStream, setSelectedStream] = useState(null);
   const [addonStatuses, setAddonStatuses] = useState([]);
+  const [showAllSources, setShowAllSources] = useState(false);
   const [selectedAddonForModal, setSelectedAddonForModal] = useState(null);
   const [similarItems, setSimilarItems] = useState([]);
   const [selectedActor, setSelectedActor] = useState(null);
@@ -81,7 +82,8 @@ export default function Detail() {
     setSelectedStream(null);
     setAddonStatuses([]);
 
-    const streamTargetId = activeEpisode ? `${id}:${activeEpisode.season}:${activeEpisode.episode}` : id;
+    const canAppendEpisode = (s) => { const str = String(s || ''); return str.startsWith('tt') || str.startsWith('tmdb:'); };
+    const streamTargetId = activeEpisode ? (activeEpisode.id ? activeEpisode.id : (canAppendEpisode(id) ? `${id}:${activeEpisode.season}:${activeEpisode.episode}` : id)) : id;
     const preferredQuality = (typeof localStorage !== 'undefined' && localStorage.getItem('mmh_preferred_quality')) || '';
     const preferredLang = (typeof localStorage !== 'undefined' && localStorage.getItem('mmh_preferred_audio_lang')) || '';
 
@@ -146,10 +148,12 @@ export default function Detail() {
             const combined = Array.from(map.values());
             // Sort by playable priority so MovieBox / Direct streams are always visible first
             combined.sort((a, b) => {
-              const aDirect = a.url && (a.url.includes('/api/proxy/stream') || a.url.includes('pixeldrain') || a.url.includes('.mp4') || a.url.includes('.m3u8'));
-              const bDirect = b.url && (b.url.includes('/api/proxy/stream') || b.url.includes('pixeldrain') || b.url.includes('.mp4') || b.url.includes('.m3u8'));
-              if (aDirect && !bDirect) return -1;
-              if (!aDirect && bDirect) return 1;
+              const aEmbed = (a.url && isEmbedUrl(a.url)) ? 1 : 0;
+              const bEmbed = (b.url && isEmbedUrl(b.url)) ? 1 : 0;
+              if (aEmbed !== bEmbed) return aEmbed - bEmbed;
+              const aDirect = (a.url && !isEmbedUrl(a.url) && (a.url.includes('.mp4') || a.url.includes('.m3u8') || a.url.includes('/api/proxy/stream') || a.url.includes('/api/transcode/stream'))) ? 1 : 0;
+              const bDirect = (b.url && !isEmbedUrl(b.url) && (b.url.includes('.mp4') || b.url.includes('.m3u8') || b.url.includes('/api/proxy/stream') || b.url.includes('/api/transcode/stream'))) ? 1 : 0;
+              if (aDirect !== bDirect) return bDirect - aDirect;
               return 0;
             });
             setSelectedStream((current) => current || pickBestStream(combined));
@@ -181,10 +185,12 @@ export default function Detail() {
             }
             const combined = Array.from(map.values());
             combined.sort((a, b) => {
-              const aDirect = a.url && (a.url.includes('/api/proxy/stream') || a.url.includes('pixeldrain') || a.url.includes('.mp4') || a.url.includes('.m3u8'));
-              const bDirect = b.url && (b.url.includes('/api/proxy/stream') || b.url.includes('pixeldrain') || b.url.includes('.mp4') || b.url.includes('.m3u8'));
-              if (aDirect && !bDirect) return -1;
-              if (!aDirect && bDirect) return 1;
+              const aEmbed = (a.url && isEmbedUrl(a.url)) ? 1 : 0;
+              const bEmbed = (b.url && isEmbedUrl(b.url)) ? 1 : 0;
+              if (aEmbed !== bEmbed) return aEmbed - bEmbed;
+              const aDirect = (a.url && !isEmbedUrl(a.url) && (a.url.includes('.mp4') || a.url.includes('.m3u8') || a.url.includes('/api/proxy/stream') || a.url.includes('/api/transcode/stream'))) ? 1 : 0;
+              const bDirect = (b.url && !isEmbedUrl(b.url) && (b.url.includes('.mp4') || b.url.includes('.m3u8') || b.url.includes('/api/proxy/stream') || b.url.includes('/api/transcode/stream'))) ? 1 : 0;
+              if (aDirect !== bDirect) return bDirect - aDirect;
               return 0;
             });
             setSelectedStream((current) => current || pickBestStream(combined));
@@ -312,7 +318,7 @@ export default function Detail() {
       {/* Backdrop Banner with Spatial Vignette */}
       <div className="relative -mt-6 -mx-4 sm:-mx-6 md:-mx-8 h-[40vh] min-h-[280px] overflow-hidden md:h-[48vh]">
         {meta.background && (
-          <img src={meta.background} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover object-center" />
+          <img src={meta.background} alt="" loading="lazy" decoding="async" width={1280} height={720} style={{ aspectRatio: '16 / 9' }} referrerPolicy="no-referrer" className="h-full w-full object-cover object-center" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e1322] via-[#0e1322]/60 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0e1322]/90 via-transparent to-[#0e1322]/90" />
@@ -326,6 +332,11 @@ export default function Detail() {
               <img
                 src={meta.poster}
                 alt={title}
+                loading="lazy"
+                decoding="async"
+                width={600}
+                height={900}
+                style={{ aspectRatio: '2 / 3' }}
                 referrerPolicy="no-referrer"
                 className="w-full rounded-xl object-cover shadow-lg"
               />
@@ -516,6 +527,7 @@ export default function Detail() {
                         key={`${ep.seasonNumber}-${ep.episodeNumber}`}
                         onClick={() => {
                           setActiveEpisode({
+                            id: ep.id || null,
                             season: ep.seasonNumber || selectedSeason,
                             episode: ep.episodeNumber,
                             name: ep.name
@@ -649,7 +661,7 @@ export default function Detail() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1">
-                  {availableStreams.slice(0, 60).map((s, idx) => {
+                  {availableStreams.slice(0, showAllSources ? availableStreams.length : 10).map((s, idx) => {
                     const info = parseStreamInfo(s);
                     const isSelected = selectedStream && selectedStream.url === s.url;
                     return (
@@ -674,6 +686,18 @@ export default function Detail() {
                             <span className="rounded bg-blue-500/20 px-1.5 py-0.2 text-[9px] font-black text-blue-300 border border-blue-400/30">
                               {info.resolution}
                             </span>
+                            {(s.url && isEmbedUrl(s.url)) && (
+                              <span className="rounded bg-amber-500/20 px-1.5 py-0.2 text-[9px] font-bold text-amber-300 border border-amber-400/30">Embed</span>
+                            )}
+                            {!isEmbedUrl(s.url) && s.url && (s.url.includes('.mp4') || s.url.includes('.m3u8') || s.url.includes('/api/proxy/stream') || s.url.includes('/api/transcode/stream')) && (
+                              <span className="rounded bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300 border border-emerald-400/30">Direct</span>
+                            )}
+                            {(s.isLive || s.type === 'live') && (
+                              <span className="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-400/30">Live</span>
+                            )}
+                            {(s.status === 'ok' || s.health === 'ok' || s.checked === true || (typeof s.latency === 'number' && s.latency > 0 && !s.error)) && (
+                              <span className="rounded bg-cyan-500/20 px-1.5 py-0.2 text-[9px] font-bold text-cyan-300 border border-cyan-400/30">Checked</span>
+                            )}
                             {info.isDual && (
                               <span className="rounded bg-purple-500/20 px-1.5 py-0.2 text-[9px] font-bold text-purple-300 border border-purple-400/30">
                                 🎧 Dual Audio
@@ -709,6 +733,11 @@ export default function Detail() {
                       </button>
                     );
                   })}
+                  {availableStreams.length > 10 && (
+                    <button type="button" onClick={() => setShowAllSources((v) => !v)} className="col-span-full mt-1 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 px-3 py-1.5 text-[11px] font-bold transition">
+                      {showAllSources ? ('Show less (' + availableStreams.length + ')') : ('Show more (' + (availableStreams.length - 10) + ' more of ' + availableStreams.length + ')')}
+                    </button>
+                  )}
                 </div>
                 )}
               </div>
@@ -776,7 +805,7 @@ export default function Detail() {
       {showStreams && (
         <VideoPlayer
           type={type}
-          id={activeEpisode ? `${id}:${activeEpisode.season}:${activeEpisode.episode}` : id}
+          id={activeEpisode ? (activeEpisode.id || (((id.startsWith('tt') || id.startsWith('tmdb:')) ? `${id}:${activeEpisode.season}:${activeEpisode.episode}` : id))) : id}
           title={activeEpisode ? `${title} - S${activeEpisode.season}E${activeEpisode.episode}: ${activeEpisode.name}` : title}
           poster={meta?.poster}
           stream={selectedStream}
