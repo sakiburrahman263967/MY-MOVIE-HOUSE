@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build debug APK
@@ -21,7 +24,11 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        working-directory: android-native
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Make gradlew executable
         working-directory: android-native
@@ -36,3 +43,15 @@ jobs:
         with:
           name: app-debug
           path: android-native/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Create GitHub Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        with:
+          tag_name: "v1.0.${{ github.run_number }}"
+          name: "MY-MOVIE-HOUSE v1.0.${{ github.run_number }}"
+          body: "Automated release of MY-MOVIE-HOUSE. Download app-debug.apk below to install on your Android device."
+          files: |
+            android-native/app/build/outputs/apk/debug/app-debug.apk
