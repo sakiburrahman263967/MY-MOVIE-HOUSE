@@ -40,6 +40,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.sakib.mymoviehouse.data.model.Meta
+import com.sakib.mymoviehouse.data.local.ContinueWatchingStore
+import com.sakib.mymoviehouse.data.local.WatchlistStore
+import androidx.compose.ui.platform.LocalContext
 import com.sakib.mymoviehouse.ui.theme.GlassCard
 import com.sakib.mymoviehouse.ui.theme.GlassColors
 import com.sakib.mymoviehouse.ui.theme.GlassPillButton
@@ -84,6 +87,30 @@ fun HomeScreen(
                     cursorColor = GlassColors.Accent,
                 ),
             )
+        }
+
+        // ---- Continue Watching (local progress; resume) ----
+        run {
+            val context = LocalContext.current
+            val continueStore = remember(context) { ContinueWatchingStore(context) }
+            val items = continueStore.list()
+            if (items.isNotEmpty()) {
+                Text("Continue Watching", color = Color.White, fontWeight = FontWeight.Bold)
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(items) { wp ->
+                        GlassCard(modifier = Modifier.size(width = 120.dp, height = 72.dp)) {
+                            androidx.compose.material3.Button(
+                                onClick = {
+                                    val m = Meta(id = wp.id, type = wp.type, name = wp.title, title = wp.title, poster = wp.poster)
+                                    onMovieClick(m)
+                                },
+                                modifier = Modifier.fillMaxSize(),
+                                shape = RoundedCornerShape(16.dp),
+                            ) { Text(wp.title.ifBlank { "Resume" }, maxLines = 1, color = Color.White, fontSize = 11.sp) }
+                        }
+                    }
+                }
+            }
         }
 
         when (val s = state) {

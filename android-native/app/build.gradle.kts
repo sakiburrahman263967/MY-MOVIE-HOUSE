@@ -30,6 +30,16 @@ android {
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.10" }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+
+    // Per-ABI APKs only: no universal APK
+    splits {
+        abi {
+            enable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            universalApk = false
+        }
+    }
 }
 
 dependencies {
@@ -50,20 +60,15 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.7.7")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
-    // ---- Networking (Retrofit + OkHttp + Gson + Coil) ----
-    implementation("com.squareup.retrofit2:retrofit:2.11.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
-    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    // ---- Networking (OkHttp + Gson; NO backend, NO Retrofit base API) ----
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("io.coil-kt:coil-compose:2.6.0")
 
-    // ---- AndroidX Media3 (ExoPlayer) ----
-    implementation("androidx.media3:media3-exoplayer:1.3.1")
-    implementation("androidx.media3:media3-ui:1.3.1")
-    implementation("androidx.media3:media3-common:1.3.1")
-    implementation("androidx.media3:media3-datasource:1.3.1")
-    implementation("androidx.media3:media3-extractor:1.3.1")
-    // NOTE: NOT Capacitor, NOT React. Standard ExoPlayer for this step; VLC/FFmpeg not added yet.
+    // ---- Native video: LibVLC (AC3/DTS/HEVC/MKV + FTP + HLS); no backend, no server transcode ----
+    implementation("org.videolan.android:libvlc-all:3.5.1")
+    // ---- HTML directory listing parsing (custom FTP/file servers) ----
+    implementation("org.jsoup:jsoup:1.17.2")
+    // NOTE: NOT Capacitor, NOT React, NO backend. Native Kotlin. (Media3 removed; LibVLC used.)
 }
