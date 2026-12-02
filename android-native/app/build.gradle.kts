@@ -34,10 +34,10 @@ android {
     // Per-ABI APKs only: no universal APK
     splits {
         abi {
-            enabled.set(true)
+            isEnable = true
             reset()
             include("arm64-v8a", "armeabi-v7a")
-            universalApk.set(false)
+            isUniversalApk = false
         }
     }
 }
