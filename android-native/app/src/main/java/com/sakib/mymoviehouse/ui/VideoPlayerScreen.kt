@@ -164,7 +164,7 @@ fun VideoPlayerScreen(
             factory = { ctx ->
                 SurfaceView(ctx).apply {
                     holder.addCallback(object : SurfaceHolder.Callback {
-                        override fun surfaceCreated(holder: SurfaceHolder) { vlcOut.setVideoSurface(holder.surface); vlcOut.attachViews() }
+                        override fun surfaceCreated(holder: SurfaceHolder) { vlcOut.setVideoSurface(holder.surface, holder); vlcOut.attachViews() }
                         override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) { vlcOut.setWindowSize(width, height) }
                         override fun surfaceDestroyed(holder: SurfaceHolder) { vlcOut.detachViews() }
                     })

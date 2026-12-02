@@ -4,23 +4,20 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.ContentDrawScope
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.BlurredEdgeTreatment
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -46,18 +43,19 @@ fun GlassCard(
             .clip(shape)
             .background(GlassColors.GlassFill)
             .border(BorderStroke(1.dp, GlassColors.GlassBorder), shape)
-            .drawWithContent {
-                drawContent()
-                // inset top highlight (1px white 0.2)
-                drawLine(
-                    color = GlassColors.GlassHighlight,
-                    start = Offset(0f, 0f),
-                    end = Offset(size.width, 0f),
-                    strokeWidth = 1.dp.toPx(),
-                )
-            }
+            .blur(blur)
             .padding(contentPadding),
-    ) { content() }
+    ) {
+        content()
+        // inset top highlight (1px white 0.2)
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(GlassColors.GlassHighlight),
+        )
+    }
 }
 
 /** Modifier form: glass + blur applied to a container. */
@@ -69,11 +67,7 @@ fun Modifier.liquidGlass(
     .clip(shape)
     .background(GlassColors.GlassFill)
     .border(BorderStroke(1.dp, GlassColors.GlassBorder), shape)
-    .blur(blur, BlurredEdgeTreatment.Unbounded)
-    .drawWithContent {
-        drawContent()
-        drawLine(GlassColors.GlassHighlight, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
-    }
+    .blur(blur)
 
 /** Pill button shape helper. */
 val PillShape = RoundedCornerShape(50)
@@ -94,3 +88,9 @@ fun GlassPillButton(
         modifier = modifier,
     ) { content() }
 }
+
+// keep RectangleShape referenced for API parity
+@Suppress("unused")
+private val _rectangle: Shape = RectangleShape
+@Suppress("unused")
+private val _color: Color = Color.White
